@@ -1,39 +1,65 @@
+# IceDreamer and DPSI
 
+Code and data for four-month Arctic sea-ice concentration forecasting.
+The repository contains the forecasting implementation, DPSI process descriptions,
+cached language features, response-training code and one real test example.
 
-# IceDreamer: A Language-Infused Arctic Sea Ice Forecasting Framework
+## Repository contents
 
-### 1. Abstract
-Arctic sea ice, a key regulator of Earth’s climate system, has undergone unprecedented retreat due to global warming—making accurate seasonal forecasting critical for climate research and policymaking. Traditional numerical models face challenges of computational intensity and parameterization uncertainties, while existing machine learning approaches struggle to integrate multimodal data and domain expertise, leading to under-exploited complex spatiotemporal relationships. To address these limitations, this study introduces **IceDreamer**, a language-infused learning framework that combines a dynamic textual prompt corpus with observational data via an innovative Dream Learning paradigm.  
+| Path | Contents |
+| --- | --- |
+| `model.py`, `Model/` | IceDreamer forecasting model with uniform regional aggregation. |
+| `train.py`, `predict.py`, `evaluation.py` | Training, inference and forecast evaluation. |
+| `prepare_numerical.py` | Numerical preprocessing with training-period normalization. |
+| `response_model.py`, `response_train.py` | Observation/semantic response training. |
+| `data/` | DPSI text and structured records, cached features, masks and coordinates. |
+| `examples/` | Actual input, observation and expected four-month forecast. |
+| `native/` | Selective-scan CUDA source and the tested runtime-specific binary. |
+| `reproduction/`, `results/` | Original study scripts and recorded experiment results. |
 
-Inspired by human memory consolidation during sleep, IceDreamer adopts a self-supervised "dream–wake" cycle and a quantum-entanglement-like feature interaction module (Dream Weaver Entangler, DWE) to expand the learning sample space and capture nonlinear spatiotemporal dependencies. By leveraging large language models (LLMs) to inject physical knowledge from textual prompts, IceDreamer bridges the gap between physics-based and data-driven forecasting.  
+DPSI covers January 1979 through December 2022: 528 months and 4,224 cards,
+with a pan-Arctic record and seven regional records per month.
 
-Evaluated over 20 melt seasons (June–September, 2001–2020), IceDreamer outperforms 18 dynamical and statistical baselines. It achieves 9.53% RMSE and 96.89% ACC at a 6-month lead time, and uncovers a semiannual oscillation in sea-ice predictability aligned with lunar–solar cycles—revealing an astronomical modulation of Arctic climate variability .
+## Setup
 
+The verified runtime uses Python 3.10, PyTorch 2.1.2 and CUDA 11.8.
 
-### 2. Key Points
-- The first dynamic Arctic Sea-Ice Prompt (DPSI) corpus, encoding thermodynamics, cycles, and environmental conditions for physical knowledge injection .
-- A novel Dream Learning framework that fuses textual prompts with observational data to improve seasonal pan-Arctic sea ice forecasts .
-- A frozen Large Language Model (LLM) enables the model to learn physics-aware patterns and uncover measurable seasonality linked to astronomical cycles .
+```bash
+python -m pip install torch==2.1.2 torchvision==0.16.2 --index-url https://download.pytorch.org/whl/cu118
+python -m pip install -r requirements.txt
+python -m pip install ./native/selective_scan
+```
 
+`environment.txt` records the original environment. The bundled prebuilt scan
+binary is specific to the runtime recorded in `native/prebuilt/runtime.json`.
 
-### 3. Framework Overview
+## Weights and packaged downloads
 
-IceDreamer’s architecture integrates three core modules to achieve physics-aware, multimodal sea ice forecasting:  
-1. **Text-Guided Multi-Expert Fusion Module (T-MEFM)**: Aligns and fuses textual prompt features (encoded by LLMs) with sea ice concentration (SIC) and environmental data.  
-2. **Dream Weaver Entangler (DWE)**: Entangles real observational features with synthetic "dream" features to expand the effective training manifold.  
-3. **Dream Generator**: Produces high-fidelity synthetic samples during the "dream phase" to enhance model robustness .
+Download the weights from [release v0.2.0](https://github.com/cqh798/IceDreamer/releases/tag/v0.2.0).
+All three original-format ZIP packages are also provided there:
 
+- [IceDreamer_code.zip](https://github.com/cqh798/IceDreamer/releases/download/v0.2.0/IceDreamer_code.zip)
+- [DPSI_data.zip](https://github.com/cqh798/IceDreamer/releases/download/v0.2.0/DPSI_data.zip)
+- [IceDreamer_seed42_weights.zip](https://github.com/cqh798/IceDreamer/releases/download/v0.2.0/IceDreamer_seed42_weights.zip)
 
+For a cloned repository, extract the weights ZIP separately and copy its
+`IceDreamer_JSTARS_20261207/checkpoints/` directory into the repository root.
+Alternatively, extract all three ZIPs together and work inside their shared folder.
 
-### 4. Data & Code Availability
-- **Observation Data**: 
-  - NOAA/NSIDC Passive Microwave SIC Climate Data Record (Version 4, 1979–2022, 25 km resolution) .  
-  - ERA5 reanalysis data (1979–2022, 0.25° resolution) and ORAS5 reanalysis data (1958–present) .  
+## Run the example
 
-- **SIP Corpus**:  
-  - Dynamic textual prompt corpus: `DPSI.txt` (contains temporally aligned physical, temporal, and environmental prompts) .  
+```bash
+python predict.py --input examples/input.npz --output forecast.npz
+```
 
-- **Code Files**:  
-  - Training script: `train Model/IceDreamer_train.py` (implements Dream Learning cycle, T-MEFM, and DWE training) .  
-  - Testing script: `train Model/IceDreamer_test.py` (includes evaluation metrics calculation and forecast visualization) .  
+Input: 41 numerical channels on a 448 by 304 grid, with 12 monthly text-history
+indices. Output: four monthly SIC fields on the same grid. Cached text features
+support inference without downloading the original language encoder.
 
+See `README.txt` for numerical-data preparation and training commands.
+`replay_validation.json` records the original release's exact example replay.
+The raw gridded SIC, ERA5 and ORAS5 fields and the full language-model weights
+are obtained separately; `data/` contains the derived corpus and example inputs.
+
+Third-party implementations and observation products are listed in
+`THIRD_PARTY_NOTICES.txt`; their original notices are retained.

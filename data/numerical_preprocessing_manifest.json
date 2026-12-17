@@ -1,0 +1,102 @@
+{
+  "fit_period": "1979-01/2010-12",
+  "input_channels": 41,
+  "variables": {
+    "sic": {
+      "mode": "concentration_0_1",
+      "history": 12
+    },
+    "tas": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": -2.2215194495997035e-09,
+      "std": 2.1716262213502002,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/tas_1979-01_2022-12.npy"
+    },
+    "ta500": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": -5.412291277918899e-10,
+      "std": 1.791919911298954,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/ta500_1979-01_2022-12.npy"
+    },
+    "tos": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": -5.627522379921386e-08,
+      "std": 0.5293062757222515,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/tos_1979-01_2022-12.npy"
+    },
+    "rsds": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": -4.287747430014072e-09,
+      "std": 11.871427505092187,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/rsds_1979-01_2022-12.npy"
+    },
+    "rsus": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": 1.402072483707326e-09,
+      "std": 7.980572589023819,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/rsus_1979-01_2022-12.npy"
+    },
+    "psl": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": -1.3892811940128643e-07,
+      "std": 424.56158157403394,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/psl_1979-01_2022-12.npy"
+    },
+    "zg500": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": 3.8186559701025634e-08,
+      "std": 54.83965869511225,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/zg500_1979-01_2022-12.npy"
+    },
+    "zg250": {
+      "mode": "anomaly",
+      "history": 3,
+      "mean": 1.7341739850534233e-07,
+      "std": 75.14282649433204,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/zg250_1979-01_2022-12.npy"
+    },
+    "ua10": {
+      "mode": "abs",
+      "history": 3,
+      "mean": 7.616579670399094,
+      "std": 17.932402544697144,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/ua10_1979-01_2022-12.npy"
+    },
+    "uas": {
+      "mode": "abs",
+      "history": 1,
+      "mean": 0.01057787511499368,
+      "std": 2.158997865987751,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/uas_1979-01_2022-12.npy"
+    },
+    "vas": {
+      "mode": "abs",
+      "history": 1,
+      "mean": 0.0560578226298662,
+      "std": 2.088145990274289,
+      "source": "/root/autodl-tmp/Ice/IceDreamer-main/data_preprocess/ERA5/abs/vas_1979-01_2022-12.npy"
+    }
+  },
+  "ocean_pixels": 72485,
+  "splits": {
+    "train": [
+      0,
+      384
+    ],
+    "val": [
+      384,
+      432
+    ],
+    "test": [
+      432,
+      528
+    ]
+  }
+}

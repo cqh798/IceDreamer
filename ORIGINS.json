@@ -1,0 +1,12 @@
+{
+  "main_predictor_seed": 42,
+  "original_model_files": {
+    "IceDreamer-main/Model/IceDreamer/IceDreamer.py": "2db9b35618e4faa8ca505c4ec133c1e9a41bd7b303f3854c29724506d3901975",
+    "IceDreamer-main/Model/IceDreamer/IceDreamerV2.py": "601f51535e596629a31e0c7a7828d6b1b2657761482fcb0c61fcaaea6921e855",
+    "IceDreamer-main/Model/IceDreamer/IceDreamerV3.py": "c69a1be28fa8a080c333ac2d819ffc3e420f94368ffaf3a142ca660fba496eec"
+  },
+  "release_changes": [
+    "remove unused constructor prompt IO; retain initialized layers and random draws",
+    "uniform regional conditioner loaded from cached DPSI features"
+  ]
+}

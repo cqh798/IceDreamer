@@ -1,0 +1,575 @@
+{
+  "status": "verified_against_published_supplement",
+  "source": "IceMamba-master/assets/supplementary_information.pdf",
+  "source_sha256": "3ae124cdeb449892fa0fb83e6b3691f1b8cbdf13b122e8eacd0d87146c4d3493",
+  "doi": "10.1038/s41612-025-01058-0",
+  "tables": {
+    "rmse": "Supplementary Table5, page8",
+    "acc": "Supplementary Table6, page9",
+    "iiee": "Supplementary Table7, page10"
+  },
+  "models": [
+    {
+      "old_label": "PIOMAS-CFS",
+      "label": "PIOMAS-CFS",
+      "values": {
+        "rmse": [
+          31.9271,
+          28.5725,
+          25.8183,
+          18.6369,
+          26.2387
+        ],
+        "acc": [
+          29.66,
+          44.04,
+          52.24,
+          74.09,
+          50.01
+        ],
+        "iiee": [
+          3.5574,
+          3.1804,
+          2.8488,
+          2.4206,
+          3.0018
+        ]
+      },
+      "tex_label": "PIOMAS-CFS\\cite{PIOMAS-CFSzhang2003modeling}"
+    },
+    {
+      "old_label": "CPC-CFSv2",
+      "label": "CPC-CFSv2",
+      "values": {
+        "rmse": [
+          32.8838,
+          31.3877,
+          25.5865,
+          15.4969,
+          26.3387
+        ],
+        "acc": [
+          8.04,
+          14.6,
+          43.22,
+          74.44,
+          35.08
+        ],
+        "iiee": [
+          2.1043,
+          2.147,
+          1.5926,
+          0.9402,
+          1.696
+        ]
+      },
+      "tex_label": "CPC-CFSv2 \\cite{cfsv2wang2013seasonal}"
+    },
+    {
+      "old_label": "FIO-ESM",
+      "label": "FIO-ESM",
+      "values": {
+        "rmse": [
+          27.9949,
+          27.6386,
+          25.0642,
+          17.3662,
+          24.516
+        ],
+        "acc": [
+          36.81,
+          44.5,
+          56.02,
+          78.86,
+          54.05
+        ],
+        "iiee": [
+          1.8108,
+          1.5846,
+          1.333,
+          0.7987,
+          1.3818
+        ]
+      },
+      "tex_label": "FIO-ESM\\cite{FIO-ESMqiao2013development}"
+    },
+    {
+      "old_label": "GFDL-FLOR",
+      "label": "GFDL-FLOR",
+      "values": {
+        "rmse": [
+          28.6855,
+          29.086,
+          29.1962,
+          29.1788,
+          29.0366
+        ],
+        "acc": [
+          31.52,
+          32.6,
+          34.06,
+          41.78,
+          34.99
+        ],
+        "iiee": [
+          1.6658,
+          1.6568,
+          1.6251,
+          1.5926,
+          1.6351
+        ]
+      },
+      "tex_label": "GFDL-FLOR\\cite{27GFDL-FLORbushuk2017skillful}"
+    },
+    {
+      "old_label": "RASM",
+      "label": "RASM",
+      "values": {
+        "rmse": [
+          24.7135,
+          24.2514,
+          22.8745,
+          22.0394,
+          23.4697
+        ],
+        "acc": [
+          44.0,
+          46.99,
+          55.11,
+          59.68,
+          51.45
+        ],
+        "iiee": [
+          1.4747,
+          1.3892,
+          1.3013,
+          1.2256,
+          1.3477
+        ]
+      },
+      "tex_label": "RASM\\cite{RASMcassano2017development}"
+    },
+    {
+      "old_label": "ECCC-CanSIPSv2",
+      "label": "ECCC-CanSIPSv2",
+      "values": {
+        "rmse": [
+          28.0892,
+          25.707,
+          21.7407,
+          14.9729,
+          22.6274
+        ],
+        "acc": [
+          41.26,
+          46.58,
+          58.89,
+          77.79,
+          56.13
+        ],
+        "iiee": [
+          1.4976,
+          1.4194,
+          1.3476,
+          1.0368,
+          1.3254
+        ]
+      },
+      "tex_label": "ECCC-CanSIPSv2 \\cite{CanSIPSv2lin2020canadian}"
+    },
+    {
+      "old_label": "FGOALS-f2",
+      "label": "FGOALS-f2",
+      "values": {
+        "rmse": [
+          31.9337,
+          30.7582,
+          30.2295,
+          29.0791,
+          30.5001
+        ],
+        "acc": [
+          35.08,
+          42.08,
+          43.19,
+          50.19,
+          42.64
+        ],
+        "iiee": [
+          1.5947,
+          1.6054,
+          1.5903,
+          1.5886,
+          1.5947
+        ]
+      },
+      "tex_label": "FGOALS-f2\\cite{FGOALS-f2li2021dynamical}"
+    },
+    {
+      "old_label": "NASA-GMAO",
+      "label": "NASA-GMAO",
+      "values": {
+        "rmse": [
+          29.9166,
+          28.2563,
+          32.4619,
+          null,
+          null
+        ],
+        "acc": [
+          31.26,
+          41.35,
+          43.37,
+          null,
+          null
+        ],
+        "iiee": [
+          1.7787,
+          1.6254,
+          1.7521,
+          null,
+          null
+        ]
+      },
+      "tex_label": "NASA-GMAO\\cite{molod2021gmao}"
+    },
+    {
+      "old_label": "GFDL-SPEAR",
+      "label": "GFDL-SPEAR",
+      "values": {
+        "rmse": [
+          26.4426,
+          24.482,
+          23.4448,
+          18.186,
+          23.1389
+        ],
+        "acc": [
+          43.29,
+          51.33,
+          54.16,
+          71.85,
+          55.16
+        ],
+        "iiee": [
+          1.4553,
+          1.3046,
+          1.2184,
+          0.8924,
+          1.2177
+        ]
+      },
+      "tex_label": "GFDL-SPEAR\\cite{SPEAR_MEDbushuk2022mechanisms}"
+    },
+    {
+      "old_label": "GFDL-SPEAR-IDA",
+      "label": "GFDL-SPEAR-IDA",
+      "values": {
+        "rmse": [
+          27.2972,
+          26.3044,
+          22.3261,
+          15.2448,
+          22.7931
+        ],
+        "acc": [
+          40.48,
+          46.49,
+          55.26,
+          77.96,
+          55.05
+        ],
+        "iiee": [
+          1.5418,
+          1.4716,
+          1.2015,
+          0.7688,
+          1.2459
+        ]
+      },
+      "tex_label": "GFDL-SPEAR-IDA\\cite{GFDL-SPEAR-IDAzhang2022subseasonal}"
+    },
+    {
+      "old_label": "Damped Persistence",
+      "label": "Damped Persistence",
+      "values": {
+        "rmse": [
+          25.6863,
+          25.7993,
+          24.1922,
+          14.3198,
+          22.4994
+        ],
+        "acc": [
+          20.57,
+          23.88,
+          42.13,
+          74.86,
+          40.36
+        ],
+        "iiee": [
+          1.4569,
+          1.4691,
+          1.2485,
+          0.6441,
+          1.2047
+        ]
+      },
+      "tex_label": "Damped Persistence\\cite{dampedvan2007empirical}"
+    },
+    {
+      "old_label": "Trend Climatology",
+      "label": "Trend Climatology",
+      "values": {
+        "rmse": [
+          25.5336,
+          25.5336,
+          25.5336,
+          25.5336,
+          25.5336
+        ],
+        "acc": [
+          20.0,
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "iiee": [
+          1.4364,
+          1.4364,
+          1.4364,
+          1.4364,
+          1.4364
+        ]
+      },
+      "tex_label": "Trend Climatology"
+    },
+    {
+      "old_label": "SYSU_SML-KNN",
+      "label": "SYSU_SML-KNN",
+      "values": {
+        "rmse": [
+          27.9223,
+          26.7847,
+          24.4748,
+          20.6812,
+          24.9658
+        ],
+        "acc": [
+          12.83,
+          21.66,
+          40.77,
+          61.3,
+          34.14
+        ],
+        "iiee": [
+          1.5316,
+          1.5011,
+          1.2756,
+          1.0497,
+          1.3395
+        ]
+      },
+      "tex_label": "SYSU\\_SML-KNN\\cite{knnlin2023optimization}"
+    },
+    {
+      "old_label": "SYSU_SML-MLM",
+      "label": "SYSU_SML-MLM",
+      "values": {
+        "rmse": [
+          24.9558,
+          24.9692,
+          24.837,
+          25.2313,
+          24.9983
+        ],
+        "acc": [
+          22.55,
+          24.65,
+          28.34,
+          25.51,
+          25.26
+        ],
+        "iiee": [
+          1.595,
+          1.5295,
+          1.4747,
+          1.5441,
+          1.5358
+        ]
+      },
+      "tex_label": "SYSU\\_SML-MLM \\cite{MLMzeng2023reducing}"
+    },
+    {
+      "old_label": "Horvath",
+      "label": "Horvath",
+      "values": {
+        "rmse": [
+          27.8846,
+          26.0385,
+          23.6748,
+          16.8468,
+          23.6112
+        ],
+        "acc": [
+          30.73,
+          40.06,
+          49.89,
+          72.22,
+          48.23
+        ],
+        "iiee": [
+          2.135,
+          1.949,
+          1.7367,
+          1.2242,
+          1.7612
+        ]
+      },
+      "tex_label": "Horvath\\cite{NicoSunbushuk2024predicting}"
+    },
+    {
+      "old_label": "IceMamba",
+      "label": "IceMamba-4",
+      "values": {
+        "rmse": [
+          25.6977,
+          24.717,
+          21.3483,
+          16.2713,
+          22.0086
+        ],
+        "acc": [
+          52.96,
+          59.35,
+          64.36,
+          68.39,
+          61.26
+        ],
+        "iiee": [
+          1.2323,
+          1.133,
+          0.9334,
+          0.7316,
+          1.0076
+        ]
+      },
+      "tex_label": "IceMamba-4\\cite{ICEMAMBAwang2025seasonal}"
+    }
+  ],
+  "corrections": [
+    {
+      "model": "CPC-CFSv2",
+      "metric": "rmse",
+      "column": 2,
+      "old_AAAI": 25.8565,
+      "published": 25.5865
+    },
+    {
+      "model": "IceMamba",
+      "metric": "rmse",
+      "column": 0,
+      "old_AAAI": 26.9392,
+      "published": 25.6977
+    },
+    {
+      "model": "IceMamba",
+      "metric": "rmse",
+      "column": 1,
+      "old_AAAI": 25.3647,
+      "published": 24.717
+    },
+    {
+      "model": "IceMamba",
+      "metric": "rmse",
+      "column": 2,
+      "old_AAAI": 22.2329,
+      "published": 21.3483
+    },
+    {
+      "model": "IceMamba",
+      "metric": "rmse",
+      "column": 3,
+      "old_AAAI": 17.3303,
+      "published": 16.2713
+    },
+    {
+      "model": "IceMamba",
+      "metric": "rmse",
+      "column": 4,
+      "old_AAAI": 22.9668,
+      "published": 22.0086
+    },
+    {
+      "model": "IceMamba",
+      "metric": "acc",
+      "column": 0,
+      "old_AAAI": 43.17,
+      "published": 52.96
+    },
+    {
+      "model": "IceMamba",
+      "metric": "acc",
+      "column": 1,
+      "old_AAAI": 58.69,
+      "published": 59.35
+    },
+    {
+      "model": "IceMamba",
+      "metric": "acc",
+      "column": 2,
+      "old_AAAI": 56.34,
+      "published": 64.36
+    },
+    {
+      "model": "IceMamba",
+      "metric": "acc",
+      "column": 3,
+      "old_AAAI": 59.17,
+      "published": 68.39
+    },
+    {
+      "model": "IceMamba",
+      "metric": "acc",
+      "column": 4,
+      "old_AAAI": 54.35,
+      "published": 61.26
+    },
+    {
+      "model": "IceMamba",
+      "metric": "iiee",
+      "column": 0,
+      "old_AAAI": 1.4521,
+      "published": 1.2323
+    },
+    {
+      "model": "IceMamba",
+      "metric": "iiee",
+      "column": 1,
+      "old_AAAI": 1.1896,
+      "published": 1.133
+    },
+    {
+      "model": "IceMamba",
+      "metric": "iiee",
+      "column": 2,
+      "old_AAAI": 1.0747,
+      "published": 0.9334
+    },
+    {
+      "model": "IceMamba",
+      "metric": "iiee",
+      "column": 3,
+      "old_AAAI": 0.876,
+      "published": 0.7316
+    },
+    {
+      "model": "IceMamba",
+      "metric": "iiee",
+      "column": 4,
+      "old_AAAI": 1.1481,
+      "published": 1.0076
+    }
+  ]
+}

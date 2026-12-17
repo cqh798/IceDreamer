@@ -1,0 +1,7 @@
+{
+  "first_target_index": 444,
+  "first_target_month": "2016-01",
+  "history_months": 12,
+  "forecast_months": 4,
+  "source": "actual first independent test window; training-period numerical preprocessing"
+}

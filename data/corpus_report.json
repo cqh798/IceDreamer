@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "monthly_records": 528,
+  "cards_per_record": 8,
+  "regional_cards": 3696,
+  "fields_per_card": 21,
+  "quantitative_evidence_slots": 433382,
+  "text_registry_unique_cards": 17420,
+  "content_variants": [
+    "full",
+    "without_calendar",
+    "without_process",
+    "without_regions",
+    "without_tendency",
+    "repaired_global",
+    "stale_12m"
+  ],
+  "numeric_control_dimension": 239,
+  "reference_fit_months": [
+    0,
+    384
+  ],
+  "forecast_information_rule": "only current/historical fields; future calendar labels are deterministic; no target observations serialized",
+  "full_text_sha256": "abb200205d2413c989f31a8d325a67318714674347883bcc6df202aa7cec75b6",
+  "cue_type": "conditional associations from explicitly linked observed antecedents",
+  "source_manifest": "evidence_manifest.json",
+  "missing_current_SIC_cards": 8
+}

@@ -1,0 +1,623 @@
+{
+  "status": "complete",
+  "seed": 42,
+  "completed_models": 9,
+  "expected_models": 9,
+  "pending_models": [],
+  "by_model": {
+    "icemamba": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3572793437856503,
+        "RMSE_percent": 9.0401516547031,
+        "IIEE_million_km2": 1.04421875,
+        "ACC_percent": 70.82586460515556,
+        "by_lead": {
+          "MAE_percent": [
+            1.8893472342671283,
+            2.348419664918221,
+            2.5300153008973645,
+            2.6613351750598873
+          ],
+          "RMSE_percent": [
+            7.199217319442076,
+            8.945242221677093,
+            9.637238118380038,
+            10.108161098475742
+          ],
+          "IIEE_million_km2": [
+            0.8084799382716049,
+            1.0479243827160494,
+            1.117530864197531,
+            1.202939814814815
+          ],
+          "ACC_percent": [
+            82.24310504849987,
+            71.47077794984479,
+            66.19456834049014,
+            62.63871267412971
+          ]
+        },
+        "best_epoch": 44,
+        "best_val": {
+          "samples": 33,
+          "ocean_pixels": 72485,
+          "MAE_percent": 2.499349120882069,
+          "RMSE_percent": 9.414129458217534,
+          "IIEE_million_km2": 1.0629214015151516,
+          "ACC_percent": 61.8866191401851,
+          "by_lead": {
+            "MAE_percent": [
+              2.018742651232012,
+              2.5781291672144118,
+              2.674144306311675,
+              2.7263803587701765
+            ],
+            "RMSE_percent": [
+              7.570194291030079,
+              9.55142577034927,
+              10.000958214075334,
+              10.29303613003467
+            ],
+            "IIEE_million_km2": [
+              0.8409659090909091,
+              1.0854734848484848,
+              1.1517045454545456,
+              1.1735416666666667
+            ],
+            "ACC_percent": [
+              76.77810395988587,
+              61.09263088526563,
+              55.87592395039087,
+              52.22129091211468
+            ]
+          }
+        },
+        "elapsed_seconds": 5367.532105892897
+      },
+      "source": "experiments/lead4_comparison/baseline4-0_seed42/icemamba/test_metrics.json",
+      "source_sha256": "d74908341608e057e42b39265666003a187a1567c7b8bff09baddb06ba929673",
+      "reused": true,
+      "seed": 42
+    },
+    "icedreamer": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3004751946904083,
+        "RMSE_percent": 8.850489296729585,
+        "IIEE_million_km2": 1.0180478395061727,
+        "ACC_percent": 71.08078055464975,
+        "by_lead": {
+          "MAE_percent": [
+            1.8529507981463225,
+            2.2914749604519584,
+            2.4543434278867435,
+            2.6031315922766076
+          ],
+          "RMSE_percent": [
+            7.057004910196222,
+            8.736311945651678,
+            9.376458910192225,
+            9.96404520048493
+          ],
+          "IIEE_million_km2": [
+            0.8013117283950618,
+            1.0190972222222223,
+            1.0967978395061728,
+            1.1549845679012345
+          ],
+          "ACC_percent": [
+            82.43959460863009,
+            71.87576845776381,
+            66.96933792291593,
+            62.08414308325079
+          ]
+        },
+        "arm": "uniform_routing",
+        "seed": 42,
+        "best_epoch": 32,
+        "best_validation": {
+          "samples": 33,
+          "ocean_pixels": 72485,
+          "MAE_percent": 2.378087093978757,
+          "RMSE_percent": 8.994941470435547,
+          "IIEE_million_km2": 1.0139441287878788,
+          "ACC_percent": 64.54309782083847,
+          "by_lead": {
+            "MAE_percent": [
+              1.9549935772196794,
+              2.3913249063940776,
+              2.5284639469821206,
+              2.6375659453191496
+            ],
+            "RMSE_percent": [
+              7.303216359465904,
+              8.991124125964031,
+              9.522050887275375,
+              9.939273257372498
+            ],
+            "IIEE_million_km2": [
+              0.802784090909091,
+              1.0101515151515152,
+              1.1019886363636364,
+              1.1408522727272727
+            ],
+            "ACC_percent": [
+              77.9098210313508,
+              64.91753977161208,
+              59.702047943727166,
+              54.13313670071751
+            ]
+          }
+        }
+      },
+      "source": "experiments/deepseek_ablation/runs/uniform_routing_seed42/test_metrics.json",
+      "source_sha256": "2cbffc1c7ec5a101c53030a8f0f2bf2550851a6ce866f0e938fca53283c8469d",
+      "reused": true,
+      "seed": 42
+    },
+    "persistence": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 8.325113984621813,
+        "RMSE_percent": 24.182425835769035,
+        "IIEE_million_km2": 3.7797897376543212,
+        "ACC_percent": 18.548776513945654,
+        "by_lead": {
+          "MAE_percent": [
+            3.9949626805972853,
+            7.255030346074691,
+            9.986871917686747,
+            12.063590994128532
+          ],
+          "RMSE_percent": [
+            13.796146882512028,
+            21.830927822971237,
+            27.13003949481532,
+            30.59733249490899
+          ],
+          "IIEE_million_km2": [
+            1.8185570987654323,
+            3.334953703703704,
+            4.556234567901234,
+            5.409413580246913
+          ],
+          "ACC_percent": [
+            53.13956578237874,
+            22.643417812858175,
+            10.618672637886963,
+            5.113035267741695
+          ]
+        }
+      },
+      "source": "experiments/lead4_comparison/baseline4-0_seed42/persistence_test_metrics.json",
+      "source_sha256": "c13073ca7c478d2388bfeff4a1262e3e42c2f86addd7beced1dd01dc8c709049",
+      "reused": true,
+      "seed": null
+    },
+    "climatology": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 3.7935721979336723,
+        "RMSE_percent": 12.17614739508983,
+        "IIEE_million_km2": 2.138462577160494,
+        "ACC_percent": 0.0,
+        "by_lead": {
+          "MAE_percent": [
+            3.7983224075166633,
+            3.803943618811262,
+            3.789044386361351,
+            3.7829783790454137
+          ],
+          "RMSE_percent": [
+            12.170284749230213,
+            12.204618846856006,
+            12.17721372812128,
+            12.152414381228436
+          ],
+          "IIEE_million_km2": [
+            2.1452237654320987,
+            2.1446836419753086,
+            2.1357253086419754,
+            2.1282175925925926
+          ],
+          "ACC_percent": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "source": "experiments/lead4_comparison/baseline4-0_seed42/climatology_test_metrics.json",
+      "source_sha256": "8cc600b6f461a73228021f1b5750c58f9887419ecc0f7c7f53933731103578b4",
+      "reused": true,
+      "seed": null
+    },
+    "icediff": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 3.5196574439722834,
+        "RMSE_percent": 9.576058278887905,
+        "IIEE_million_km2": 1.377301311728395,
+        "ACC_percent": 66.28737109103022,
+        "by_lead": {
+          "MAE_percent": [
+            3.1992676563409463,
+            3.21027367329071,
+            3.500931684322045,
+            4.168156761935431
+          ],
+          "RMSE_percent": [
+            8.18434871919592,
+            9.475637687286405,
+            10.01532135002481,
+            10.475000399056853
+          ],
+          "IIEE_million_km2": [
+            1.1969907407407407,
+            1.3226466049382717,
+            1.4146064814814816,
+            1.5749614197530863
+          ],
+          "ACC_percent": [
+            75.81489036339985,
+            66.19830753349444,
+            62.55472958909996,
+            60.659183943814455
+          ]
+        },
+        "model": "icediff",
+        "seed": 42,
+        "best_epoch": 29,
+        "best_validation": {
+          "samples": 33,
+          "ocean_pixels": 72485,
+          "MAE_percent": 4.144919180365312,
+          "RMSE_percent": 9.793783205498535,
+          "IIEE_million_km2": 1.3545928030303032,
+          "ACC_percent": 59.51537396989052,
+          "by_lead": {
+            "MAE_percent": [
+              3.757804399179268,
+              3.8088661472270977,
+              4.290637163804889,
+              4.722369011249993
+            ],
+            "RMSE_percent": [
+              8.471553581456073,
+              9.588942313368214,
+              10.184372342950535,
+              10.781293202245282
+            ],
+            "IIEE_million_km2": [
+              1.2489772727272728,
+              1.3044318181818182,
+              1.3685227272727272,
+              1.496439393939394
+            ],
+            "ACC_percent": [
+              70.02527434525352,
+              60.38116916843066,
+              55.61658101251087,
+              52.47370460085369
+            ]
+          }
+        }
+      },
+      "source": "experiments/official_comparison/fp32_recovery/runs/icediff_seed42/test_metrics.json",
+      "source_sha256": "447de3d3842558734c287735cda1ed09fe0d5f72772000183609dd43a787b05a",
+      "reused": false,
+      "seed": 42
+    },
+    "earthformer": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 3.184828830566757,
+        "RMSE_percent": 9.718560752006757,
+        "IIEE_million_km2": 1.292422839506173,
+        "ACC_percent": 62.3709837712351,
+        "by_lead": {
+          "MAE_percent": [
+            3.0436024203332295,
+            3.1362695435785684,
+            3.257859927715665,
+            3.301583430639566
+          ],
+          "RMSE_percent": [
+            9.154724256011994,
+            9.590988015759464,
+            10.00504110671034,
+            10.094791602245431
+          ],
+          "IIEE_million_km2": [
+            1.2268287037037038,
+            1.2749151234567901,
+            1.3173456790123457,
+            1.3506018518518519
+          ],
+          "ACC_percent": [
+            67.14193983679608,
+            63.60719550424356,
+            59.70435692757676,
+            58.88676486242513
+          ]
+        },
+        "model": "earthformer",
+        "seed": 42,
+        "best_epoch": 93,
+        "best_validation": {
+          "samples": 33,
+          "ocean_pixels": 72485,
+          "MAE_percent": 3.338924192665445,
+          "RMSE_percent": 9.630405017134667,
+          "IIEE_million_km2": 1.2211931818181818,
+          "ACC_percent": 56.137770103779225,
+          "by_lead": {
+            "MAE_percent": [
+              3.196562606638234,
+              3.304562607733529,
+              3.4133421129801764,
+              3.441229443309838
+            ],
+            "RMSE_percent": [
+              9.033964720030601,
+              9.504930555559685,
+              9.934606951344511,
+              10.016294947221649
+            ],
+            "IIEE_million_km2": [
+              1.1568939393939395,
+              1.2227651515151516,
+              1.2643371212121213,
+              1.240776515151515
+            ],
+            "ACC_percent": [
+              63.11408205607063,
+              58.53339381499397,
+              51.77254041591062,
+              50.21781447245396
+            ]
+          }
+        }
+      },
+      "source": "experiments/official_comparison/runs/earthformer_seed42/test_metrics.json",
+      "source_sha256": "b17666b6f47ed4dfbb8254d3e4ee04609909c9dc7a5eda99ecb45050064c699b",
+      "reused": false,
+      "seed": 42
+    },
+    "predformer": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 4.265607713644803,
+        "RMSE_percent": 10.690844382787741,
+        "IIEE_million_km2": 1.763443287037037,
+        "ACC_percent": 59.78423771080838,
+        "by_lead": {
+          "MAE_percent": [
+            4.072394622536591,
+            4.226595580290175,
+            4.3376746596000535,
+            4.425765992152391
+          ],
+          "RMSE_percent": [
+            10.203246788045302,
+            10.674285018832576,
+            10.879458819167436,
+            10.989421485635463
+          ],
+          "IIEE_million_km2": [
+            1.6066666666666667,
+            1.7551157407407407,
+            1.8208179012345678,
+            1.8711728395061729
+          ],
+          "ACC_percent": [
+            65.43108689467174,
+            59.292144375475885,
+            57.486373880526386,
+            56.60335097384904
+          ]
+        },
+        "model": "predformer",
+        "seed": 42,
+        "best_epoch": 49,
+        "best_validation": {
+          "samples": 33,
+          "ocean_pixels": 72485,
+          "MAE_percent": 4.7764374640995,
+          "RMSE_percent": 10.9390030545297,
+          "IIEE_million_km2": 1.8213541666666666,
+          "ACC_percent": 51.24592469368986,
+          "by_lead": {
+            "MAE_percent": [
+              4.631961178913695,
+              4.758521899420668,
+              4.841997962794773,
+              4.873268815268864
+            ],
+            "RMSE_percent": [
+              10.545553778112575,
+              10.95735527938359,
+              11.135226650015204,
+              11.107724319370364
+            ],
+            "IIEE_million_km2": [
+              1.701628787878788,
+              1.8089962121212122,
+              1.8729545454545453,
+              1.9018371212121212
+            ],
+            "ACC_percent": [
+              57.96387329551168,
+              51.36148692767356,
+              47.92963480391812,
+              47.0307781525994
+            ]
+          }
+        }
+      },
+      "source": "experiments/official_comparison/runs/predformer_seed42/test_metrics.json",
+      "source_sha256": "0f11bbb14c9c138dc44dac9966b973e22020d3c4a3d0b10121778aa29e261a8a",
+      "reused": false,
+      "seed": 42
+    },
+    "swinlstm": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.7881969800509188,
+        "RMSE_percent": 8.949153815098878,
+        "IIEE_million_km2": 1.1390991512345678,
+        "ACC_percent": 69.16480333032798,
+        "by_lead": {
+          "MAE_percent": [
+            2.358443489133991,
+            2.8009689046519015,
+            2.941508582684862,
+            3.051866943732921
+          ],
+          "RMSE_percent": [
+            7.360670860793515,
+            9.028985729384766,
+            9.461538472038056,
+            9.75328903216605
+          ],
+          "IIEE_million_km2": [
+            0.9208641975308642,
+            1.1410108024691359,
+            1.2275385802469136,
+            1.266983024691358
+          ],
+          "ACC_percent": [
+            79.854164941851,
+            68.72760319411958,
+            65.10640384455884,
+            62.43790785434506
+          ]
+        },
+        "model": "swinlstm",
+        "seed": 42,
+        "best_epoch": 93,
+        "best_validation": {
+          "samples": 33,
+          "ocean_pixels": 72485,
+          "MAE_percent": 2.7910105088340287,
+          "RMSE_percent": 8.951617708450888,
+          "IIEE_million_km2": 1.0880113636363635,
+          "ACC_percent": 64.60631424950925,
+          "by_lead": {
+            "MAE_percent": [
+              2.361972069031926,
+              2.8003415512082603,
+              2.9434757500492714,
+              3.0582526650466586
+            ],
+            "RMSE_percent": [
+              7.3742654089056465,
+              9.040065805718138,
+              9.449430723242951,
+              9.753538706897178
+            ],
+            "IIEE_million_km2": [
+              0.8778787878787878,
+              1.107689393939394,
+              1.1629356060606062,
+              1.2035416666666667
+            ],
+            "ACC_percent": [
+              76.76455544890983,
+              64.67293291586246,
+              59.93521776100478,
+              56.44860023454095
+            ]
+          }
+        }
+      },
+      "source": "experiments/official_comparison/runs/swinlstm_seed42/test_metrics.json",
+      "source_sha256": "d32baff88dbd723a23e6d0201e637979bfb2b474eed71a4e26a0d28afec432fd",
+      "reused": false,
+      "seed": 42
+    },
+    "dyffusion": {
+      "metrics": {
+        "samples": 81,
+        "ocean_pixels": 72485,
+        "MAE_percent": 3.604027349589044,
+        "RMSE_percent": 9.61143647642149,
+        "IIEE_million_km2": 1.2869637345679013,
+        "ACC_percent": 67.38942573710777,
+        "by_lead": {
+          "MAE_percent": [
+            3.266053672168169,
+            3.6147913082433814,
+            3.5614136830154774,
+            3.973850734929148
+          ],
+          "RMSE_percent": [
+            8.190060086941324,
+            9.621489716327405,
+            10.102412793269568,
+            10.383157117487059
+          ],
+          "IIEE_million_km2": [
+            1.1099228395061729,
+            1.3600231481481482,
+            1.3300925925925926,
+            1.3478163580246914
+          ],
+          "ACC_percent": [
+            75.85549246622072,
+            66.541231372562,
+            64.6193103806208,
+            63.08221054857891
+          ]
+        },
+        "model": "dyffusion",
+        "seed": 42,
+        "ensemble_members": 20
+      },
+      "source": "experiments/official_comparison/runs/dyffusion_seed42/test_metrics.json",
+      "source_sha256": "e23713d3209c2304b9280fc5105e0acb5bc9d3f678802add8473f059964c709e",
+      "reused": false,
+      "seed": 42
+    }
+  },
+  "climatology_ACC": "undefined: no forecast anomalies",
+  "official_sources": {
+    "icediff": {
+      "repository": "https://github.com/EtronTech/IceDiff.git",
+      "commit": "4187f4374bbd9babc1ca160579255e2726cb55f0"
+    },
+    "predformer": {
+      "repository": "https://github.com/yyyujintang/PredFormer.git",
+      "commit": "a1493c4ade8eed740d7aed11da819e9aa7914c2d"
+    },
+    "dyffusion": {
+      "repository": "https://github.com/Rose-STL-Lab/dyffusion.git",
+      "commit": "f34e96a2b9e3df43ba4e1e4461c9e1ffef652e7a"
+    },
+    "earthformer": {
+      "repository": "https://github.com/amazon-science/earth-forecasting-transformer",
+      "archive_url": "https://codeload.github.com/amazon-science/earth-forecasting-transformer/zip/HEAD",
+      "archive_sha256": "00f41abdebf2508d853c5332c26a293f03d82fa47e4a384457e1b78ccb83665c",
+      "archive_bytes": 44189308,
+      "commit": "7732b03bdb366110563516c3502315deab4c2026"
+    },
+    "swinlstm": {
+      "repository": "https://github.com/SongTang-x/SwinLSTM",
+      "archive_url": "https://codeload.github.com/SongTang-x/SwinLSTM/zip/HEAD",
+      "archive_sha256": "4089371fe6c6c75585028a5aad19e9c309a6950dd80933b624a93fadf460dbc9",
+      "archive_bytes": 85059588,
+      "commit": "4425bcfefbebfac85c9fc6c6659361b8154d5ca3"
+    }
+  },
+  "updated_unix": 1795754745.0107613
+}

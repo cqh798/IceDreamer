@@ -1,3 +1,4 @@
+import os
 import math
 import copy
 from functools import partial
@@ -13,7 +14,6 @@ from einops import rearrange, repeat
 from timm.models.layers import DropPath, trunc_normal_
 from fvcore.nn import FlopCountAnalysis, flop_count_str, flop_count, parameter_count
 # from torchsummary import summary
-from tensorboardX import SummaryWriter
 from torch.cuda.amp import autocast
 
 DropPath.__repr__ = lambda self: f"timm.DropPath({self.drop_prob})"
@@ -22,12 +22,175 @@ try:
     "sscore acts the same as mamba_ssm"
     SSMODE = "sscore"
     import selective_scan_cuda_core
-except Exception as e:
-    print(e, flush=True)
-    "you should install mamba_ssm to use this"
-    SSMODE = "mamba_ssm"
-    import selective_scan_cuda
-    # from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, selective_scan_ref
+except Exception:
+    try:
+        "you should install mamba_ssm to use this"
+        SSMODE = "mamba_ssm"
+        import selective_scan_cuda
+        # from mamba_ssm.ops.selective_scan_interface import selective_scan_fn, selective_scan_ref
+    except Exception as e:
+        print(e, flush=True)
+        print("mamba_ssm/sscore unavailable -> using pure-PyTorch selective scan fallback.", flush=True)
+        SSMODE = "pytorch"
+
+
+def _scan_chunk_fn(uu, dd, A_u, Bg, Cg, x_start):
+    """Single-chunk selective scan: x_i = A_i*x_{i-1} + b_i; y = sum_N(x*Cg).
+
+    A_u: (1, D, N); uu/dd: (B, D, C); Bg/Cg: (B, D, N, C); x_start: (B, D, N)
+    Returns (y_c (B, D, C), x_next (B, D, N)).
+    """
+    A_c = torch.exp(dd.unsqueeze(-2) * A_u.unsqueeze(-1))          # (B, D, N, C)
+    b_c = dd.unsqueeze(-2) * Bg * uu.unsqueeze(-2)                 # (B, D, N, C)
+    P, Q = _assoc_scan_chunk(A_c, b_c)                             # (B, D, N, C)
+    x_c = P * x_start.unsqueeze(-1) + Q                            # (B, D, N, C)
+    x_next = x_c[..., -1]                                          # (B, D, N)
+    y_c = (x_c * Cg).sum(dim=2)                                    # (B, D, C)
+    return y_c, x_next
+
+
+_SCAN_CHUNK = 1024
+
+
+class _SelectiveScanFn(torch.autograd.Function):
+    """Memory-bounded grouped selective scan (custom autograd).
+
+    forward runs inside no_grad and only keeps each chunk's input state
+    (B, D, N) plus the (B, D, C) chunk outputs, so GPU memory stays at the
+    scale of a single chunk instead of the whole (B, D, N, L) scan graph.
+    backward re-runs one chunk at a time under enable_grad and uses
+    autograd.grad, keeping the recompute peak bounded as well.
+    """
+
+    @staticmethod
+    def forward(ctx, u, delta, A, B, C, D_skip, delta_bias, delta_softplus):
+        Bs, D, L = u.shape
+        K = B.shape[1]
+        N = A.shape[1]
+        d = D // K
+        assert K * d == D, (K, d, D)
+        gidx = torch.arange(D, device=u.device) // d
+        ctx.gidx = gidx
+        ctx.K, ctx.N, ctx.d, ctx.L = K, N, d, L
+        ctx.chunk = _SCAN_CHUNK
+        ctx.delta_softplus = delta_softplus
+
+        delta2 = delta + delta_bias.view(1, -1, 1)
+        if delta_softplus:
+            delta2 = F.softplus(delta2)
+        A_u = A.unsqueeze(0)  # (1, D, N)
+
+        x_start = torch.zeros(Bs, D, N, device=u.device, dtype=u.dtype)
+        x_starts = [x_start]
+        outs = []
+        with torch.no_grad():
+            for s in range(0, L, _SCAN_CHUNK):
+                e = min(s + _SCAN_CHUNK, L)
+                y_c, x_start = _scan_chunk_fn(u[:, :, s:e], delta2[:, :, s:e], A_u,
+                                              B[:, gidx, :, s:e], C[:, gidx, :, s:e], x_start)
+                x_starts.append(x_start.contiguous())   # 断开对 (B,D,N,C) 大存储的引用
+                outs.append(y_c)
+            out = torch.cat(outs, dim=2)               # (B, D, L)
+            if D_skip is not None:
+                out = out + u * D_skip.view(1, -1, 1)
+
+        ctx.save_for_backward(u, delta, A, B, C, D_skip, delta_bias)
+        ctx.x_starts = x_starts
+        return out
+
+    @staticmethod
+    def backward(ctx, grad_out):
+        u, delta, A, B, C, D_skip, delta_bias = ctx.saved_tensors
+        gidx = ctx.gidx
+        K, N, d, L = ctx.K, ctx.N, ctx.d, ctx.L
+        D = K * d
+        chunk = ctx.chunk
+        Bs = u.shape[0]
+        A_u = A.unsqueeze(0)
+        sp_in = delta + delta_bias.view(1, -1, 1)
+        if ctx.delta_softplus:
+            delta2 = F.softplus(sp_in)
+            sig = F.sigmoid(sp_in)
+        else:
+            delta2 = sp_in
+            sig = torch.ones_like(sp_in)
+
+        grad_u = torch.zeros_like(u)
+        grad_delta2 = torch.zeros_like(delta2)
+        grad_A = torch.zeros_like(A)
+        grad_B = torch.zeros_like(B)
+        grad_C = torch.zeros_like(C)
+        grad_D_skip = None
+        if D_skip is not None:
+            grad_D_skip = (grad_out * u).sum(dim=(0, 2))
+            grad_u = grad_u + grad_out * D_skip.view(1, -1, 1)
+
+        x_starts = ctx.x_starts
+        grad_x_start = torch.zeros(Bs, D, N, device=u.device, dtype=u.dtype)
+        for ci in range(len(x_starts) - 2, -1, -1):
+            s = ci * chunk
+            e = min(s + chunk, L)
+            with torch.enable_grad():
+                uu_g = u[:, :, s:e].detach().requires_grad_(True)
+                dd_g = delta2[:, :, s:e].detach().requires_grad_(True)
+                Bg_g = B[:, gidx, :, s:e].detach().requires_grad_(True)
+                Cg_g = C[:, gidx, :, s:e].detach().requires_grad_(True)
+                A_g = A_u.detach().requires_grad_(True)
+                x_g = x_starts[ci].detach().requires_grad_(True)
+                y_c, x_next = _scan_chunk_fn(uu_g, dd_g, A_g, Bg_g, Cg_g, x_g)
+                grads = torch.autograd.grad(
+                    (y_c, x_next), (uu_g, dd_g, Bg_g, Cg_g, A_g, x_g),
+                    grad_outputs=(grad_out[:, :, s:e], grad_x_start))
+            grad_u[:, :, s:e] += grads[0]
+            grad_delta2[:, :, s:e] += grads[1]
+            # gidx 含重复索引:必须累加 scatter(gather 的逆)
+            grad_B[:, :, :, s:e].index_add_(1, gidx, grads[2])
+            grad_C[:, :, :, s:e].index_add_(1, gidx, grads[3])
+            grad_A += grads[4].squeeze(0)
+            grad_x_start = grads[5]
+
+        grad_delta = grad_delta2 * sig
+        grad_delta_bias = (grad_delta2 * sig).sum(dim=(0, 2))
+        return grad_u, grad_delta, grad_A, grad_B, grad_C, grad_D_skip, grad_delta_bias, None
+
+
+def selective_scan_pytorch(u, delta, A, B, C, D_skip=None, delta_bias=None, delta_softplus=True):
+    """Pure-PyTorch (CPU/GPU) reference for the grouped 4-direction selective scan.
+
+    Chunked Hillis-Steele associative scan (numerically stable, no division), wrapped in
+    a custom autograd Function so both forward and backward memory stay bounded at the
+    scale of a single chunk instead of retaining the whole (B, D, N, L) scan graph.
+
+    u: (B, D, L), delta: (B, D, L), A: (D, N)
+    B: (B, K, N, L), C: (B, K, N, L)   # per-direction B/C shared by D/K channels
+    D_skip: (D,), delta_bias: (D,)
+    Returns out: (B, D, L)
+    """
+    return _SelectiveScanFn.apply(u, delta, A, B, C, D_skip, delta_bias, delta_softplus)
+
+
+def _assoc_scan_chunk(A, b):
+    """Hillis-Steele parallel scan of x_i = A_i * x_{i-1} + b_i (x_{-1}=0).
+
+    A, b: (B, D, N, C). Returns (P, Q) with x_i = P_i * x_start + Q_i.
+    """
+    P = A.clone()
+    Q = b.clone()
+    C = A.shape[-1]
+    idx = torch.arange(C, device=A.device).view(1, 1, 1, C)
+    offset = 1
+    while offset < C:
+        P_shift = torch.zeros_like(P)
+        P_shift[..., offset:] = P[..., :-offset]
+        Q_shift = torch.zeros_like(Q)
+        Q_shift[..., offset:] = Q[..., :-offset]
+        mask = idx >= offset
+        new_P = torch.where(mask, P * P_shift, P)
+        new_Q = torch.where(mask, P * Q_shift + Q, Q)
+        P = new_P
+        Q = new_Q
+        offset *= 2
+    return P, Q
 
 
 # fvcore flops =======================================
@@ -277,9 +440,14 @@ def cross_selective_scan(
     def selective_scan(u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=True, nrows=1):
         return SelectiveScan.apply(u, delta, A, B, C, D, delta_bias, delta_softplus, nrows)
 
-    ys: torch.Tensor = selective_scan(
-        xs, dts, As, Bs, Cs, Ds, delta_bias, delta_softplus, nrows,
-    ).view(B, K, -1, H, W)
+    if SSMODE == "pytorch":
+        ys: torch.Tensor = selective_scan_pytorch(
+            xs, dts, As, Bs, Cs, Ds, delta_bias, delta_softplus,
+        ).view(B, K, -1, H, W)
+    else:
+        ys: torch.Tensor = selective_scan(
+            xs, dts, As, Bs, Cs, Ds, delta_bias, delta_softplus, nrows,
+        ).view(B, K, -1, H, W)
 
     y: torch.Tensor = CrossMerge.apply(ys)
     y = y.transpose(dim0=1, dim1=2).contiguous()  # (B, L, C)
@@ -879,33 +1047,35 @@ class res_vssm_layer(nn.Module):
         y = self.add(rs, y)
         return y
 class RoPE(torch.nn.Module):
-    r"""Rotary Positional Embedding.
+    r"""2D Rotary Positional Embedding.
+
+    Applies a per-axis complex rotation: the feature dim is split into dim//2
+    complex pairs; the first half is rotated by angle_x = x*theta, the second
+    half by angle_y = y*theta. This fixes the original implementation which
+    built a (n, n, dim) rotation matrix from the flattened sequence length.
     """
     def __init__(self, shape, base=10000, device=None):
         super(RoPE, self).__init__()
         self.device = device if device is not None else torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-        channel_dims, feature_dim = shape[:-1], shape[-1]
-        k_max = feature_dim // (2 * len(channel_dims))
-
-        assert feature_dim % k_max == 0
-
-        # angles
-        theta_ks = 1 / (base ** (torch.arange(k_max, device=self.device) / k_max))
-        angles = torch.cat([t.unsqueeze(-1) * theta_ks for t in torch.meshgrid([torch.arange(d, device=self.device) for d in channel_dims], indexing='ij')], dim=-1)
-
-        # rotation
-        rotations_re = torch.cos(angles).unsqueeze(dim=-1)
-        rotations_im = torch.sin(angles).unsqueeze(dim=-1)
-        rotations = torch.cat([rotations_re, rotations_im], dim=-1)
+        h, w, dim = shape
+        k = dim // 4  # per-axis frequencies -> total complex pairs = dim // 2
+        theta = base ** (-torch.arange(k, device=self.device, dtype=torch.float32) / k)  # (k,)
+        xs = torch.arange(h, device=self.device, dtype=torch.float32).view(h, 1)      # (h,1)
+        ys = torch.arange(w, device=self.device, dtype=torch.float32).view(1, w)      # (1,w)
+        ang_x = theta.view(1, 1, k) * xs.view(h, 1, 1)  # (h,1,k)
+        ang_y = theta.view(1, 1, k) * ys.view(1, w, 1)  # (1,w,k)
+        rot_x = torch.view_as_real(torch.exp(1j * ang_x)).expand(h, w, k, 2)  # (h,w,k,2)
+        rot_y = torch.view_as_real(torch.exp(1j * ang_y)).expand(h, w, k, 2)  # (h,w,k,2)
+        rotations = torch.cat([rot_x, rot_y], dim=-2)      # (h, w, 2k, 2), 2k == dim//2
         self.register_buffer('rotations', rotations.to(self.device))
 
     def forward(self, x):
         if x.dtype != torch.float32:
             x = x.to(torch.float32)
-        x = torch.view_as_complex(x.reshape(*x.shape[:-1], -1, 2))
-        pe_x = torch.view_as_complex(self.rotations) * x
-        return torch.view_as_real(pe_x).flatten(-2)
+        xc = torch.view_as_complex(x.reshape(*x.shape[:-1], -1, 2).contiguous())  # (..., dim//2)
+        rot = torch.view_as_complex(self.rotations.contiguous())                  # (h, w, dim//2)
+        return torch.view_as_real(rot * xc).flatten(-2)
 class DreamAttention(nn.Module):
     r""" Linear Attention with LePE and RoPE.
 
@@ -931,60 +1101,43 @@ class DreamAttention(nn.Module):
         Args:
             x: input features with shape of (B, N, C)
         """
-        h, w = x.shape[-2], x.shape[-1]
+        b, n0, c = x.shape
+        # pad the flattened sequence to a square grid for 2D RoPE / LePE
+        s = int(math.ceil(n0 ** 0.5))
+        pad_n = s * s - n0
+        if pad_n > 0:
+            x = F.pad(x, (0, 0, 0, pad_n))
+        b, n, c = x.shape
+        h = w = s
+
         if self.rope is None:
             device = x.device
-            self.rope = RoPE(shape=(h, h, self.dim), device=device)
+            self.rope = RoPE(shape=(h, w, c), device=device)
 
-        # 确定较大的维度
-        max_dim = max(h, w)
+        num_heads = self.num_heads
+        head_dim = c // num_heads
 
-        # 计算需要填充的大小
-        pad_h = max_dim - h
-        pad_w = max_dim - w
-
-        # 计算填充的起始位置
-        pad_top = pad_h // 2
-        pad_bottom = pad_h - pad_top
-        pad_left = pad_w // 2
-        pad_right = pad_w - pad_left
-
-        # 应用填充操作
-        padded_x = F.pad(x, (pad_left, pad_right, pad_top, pad_bottom), "constant", 0)
-
-        # 将最后两个维度相乘，并转到第二维度
-        reshaped_padded_x = padded_x.reshape(padded_x.shape[0], padded_x.shape[1], -1)
-        transposed_padded_x = reshaped_padded_x.permute(0, 2, 1)
-
-        b, n, c = transposed_padded_x.shape  # 1,200704,96
-        h = int(n ** 0.5)  # 448
-        w = int(n ** 0.5)  # 448
-        num_heads = self.num_heads  # 3
-        head_dim = c // num_heads  # 32
-
-        qk = self.qk(transposed_padded_x).reshape(b, n, 2, c).permute(2, 0, 1, 3)  # 2,1,200704,96
-        q, k, v = qk[0], qk[1], transposed_padded_x
+        qk = self.qk(x).reshape(b, n, 2, c).permute(2, 0, 1, 3)  # 2,b,n,c
+        q, k, v = qk[0], qk[1], x
         # q, k, v: b, n, c
 
         q = self.elu(q) + 1.0
         k = self.elu(k) + 1.0
-        q_rope = self.rope(q.reshape(b, h, w, c)).reshape(b, n, num_heads, head_dim).permute(0, 2, 1,
-                                                                                             3)  # 1,3,200704,32
+        q_rope = self.rope(q.reshape(b, h, w, c)).reshape(b, n, num_heads, head_dim).permute(0, 2, 1, 3)
         k_rope = self.rope(k.reshape(b, h, w, c)).reshape(b, n, num_heads, head_dim).permute(0, 2, 1, 3)
         q = q.reshape(b, n, num_heads, head_dim).permute(0, 2, 1, 3)
         k = k.reshape(b, n, num_heads, head_dim).permute(0, 2, 1, 3)
         v = v.reshape(b, n, num_heads, head_dim).permute(0, 2, 1, 3)
 
-        z = 1 / (q @ k.mean(dim=-2, keepdim=True).transpose(-2, -1) + 1e-6)  # 1,3,200704,1
-        kv = (k_rope.transpose(-2, -1) * (n ** -0.5)) @ (v * (n ** -0.5))  # 1,3,32,32
-        x = q_rope @ kv * z  # 1,3,200704,32
+        z = 1 / (q @ k.mean(dim=-2, keepdim=True).transpose(-2, -1) + 1e-6)
+        kv = (k_rope.transpose(-2, -1) * (n ** -0.5)) @ (v * (n ** -0.5))
+        x = q_rope @ kv * z
 
-        x = x.transpose(1, 2).reshape(b, n, c)  # 1,200704,96
-        v = v.transpose(1, 2).reshape(b, h, w, c).permute(0, 3, 1, 2)  # 1,96,448,448
-        x = x + self.lepe(v).permute(0, 2, 3, 1).reshape(b, n, c)  # 1,200704,96
-        x = x.view(padded_x.shape[0], padded_x.shape[1], padded_x.shape[2],
-                                                    padded_x.shape[3])
-        x = x[:, :, pad_top:pad_top + h, pad_w:pad_left + w]
+        x = x.transpose(1, 2).reshape(b, n, c)
+        v2 = v.transpose(1, 2).reshape(b, h, w, c).permute(0, 3, 1, 2)
+        x = x + self.lepe(v2).permute(0, 2, 3, 1).reshape(b, n, c)
+        if pad_n > 0:
+            x = x[:, :n0]
         return x
 
     def extra_repr(self) -> str:
@@ -1029,66 +1182,79 @@ class DreamGenerator(nn.Module):
 
 
 
+_LLM_PATH = '/root/autodl-tmp/Ice/DeepSeek-R1-Distill-Qwen-1.5B'
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_TXT_PATH = os.path.join(_REPO_ROOT, 'data_preprocess', 'monthly_text_data.txt')
+_PROMPT_EMB_PATH = os.path.join(_REPO_ROOT, 'data_preprocess', 'prompt_embeddings.npy')
+
+
 class TMEF(nn.Module):
-    def __init__(self):
+    def __init__(self, c=41, num_experts=10, llm_path=_LLM_PATH,
+                 txt_path=_TXT_PATH, prompt_emb_path=_PROMPT_EMB_PATH):
         super(TMEF, self).__init__()
-        self.tokenizer = AutoTokenizer.from_pretrained('/home/datasets/deepseekmoe/DeepSeek-R1-Distill-Qwen-1.5B',
-                                                               trust_remote_code=True, )
-        self.bert_model = AutoModel.from_pretrained(
-            '/home/datasets/deepseekmoe/DeepSeek-R1-Distill-Qwen-1.5B',
-            trust_remote_code=True,
-        )
+        self.num_experts = num_experts  # 专家数量与随机提示数一致
+        self.hidden_dim = 1536
+        self.c = c  # 图像特征通道数（= in_chans）
+        self.embed_cache = None
+        self.tokenizer = None
+        self.bert_model = None
 
-        for param in self.bert_model.parameters():
-            param.requires_grad = False
-            # MOE参数
-            self.num_experts = 10  # 专家数量与随机提示数一致
-            self.hidden_dim = 1536
-            self.c = 50  # 图像特征通道数，需根据实际调整
+        # 将文本嵌入投影到图像特征空间
+        self.proj_prompt = nn.Linear(self.hidden_dim, self.c)
 
-            # 将文本嵌入投影到图像特征空间
-            self.proj_prompt = nn.Linear(self.hidden_dim, self.c)
-
-            # 定义专家网络（每个专家处理图像与一个提示的融合）
-            self.experts = nn.ModuleList([
-                nn.Sequential(
-                    nn.Conv2d(self.c, self.c, 3, padding=1),
-                    nn.ReLU(),
-                    nn.Conv2d(self.c, self.c, 1)
-                ) for _ in range(self.num_experts)
-            ])
-
-            # 门控网络（基于图像特征生成专家权重）
-            self.gate = nn.Sequential(
-                nn.AdaptiveAvgPool2d(1),  # 全局平均池化
-                nn.Flatten(),
-                nn.Linear(self.c, 256),  # 增加非线性层
+        # 定义专家网络（每个专家处理图像与一个提示的融合）
+        self.experts = nn.ModuleList([
+            nn.Sequential(
+                nn.Conv2d(self.c, self.c, 3, padding=1),
                 nn.ReLU(),
-                nn.Linear(256, self.num_experts),
-                nn.Softmax(dim=1)
-            )
+                nn.Conv2d(self.c, self.c, 1)
+            ) for _ in range(self.num_experts)
+        ])
+
+        # 门控网络（基于图像特征生成专家权重）
+        self.gate = nn.Sequential(
+            nn.AdaptiveAvgPool2d(1),  # 全局平均池化
+            nn.Flatten(),
+            nn.Linear(self.c, 256),  # 增加非线性层
+            nn.ReLU(),
+            nn.Linear(256, self.num_experts),
+            nn.Softmax(dim=1)
+        )
 
     def forward(self, x, txt_list):
         # 定义提示语列表和图像特征图
         txt_list = [item for sublist in txt_list for item in sublist]
         prompt_list = txt_list
 
-
         image_features = x
         device = image_features.device
         b, c, h, w = image_features.shape
 
         # 随机选择与专家数量相同的提示
-        selected_prompts = np.random.choice(prompt_list, size=self.num_experts, replace=False)
+        if len(prompt_list) >= self.num_experts:
+            selected_prompts = np.random.choice(prompt_list, size=self.num_experts, replace=False)
+        else:
+            selected_prompts = np.random.choice(prompt_list, size=self.num_experts, replace=True)
         prompt_embeddings = []
 
         # 生成文本嵌入
-        for prompt in selected_prompts:
-            tokens = self.tokenizer.encode(prompt, add_special_tokens=True)
-            tokens = torch.tensor(tokens).unsqueeze(0).to(device)
-            outputs = self.bert_model(tokens)
-            embedding = outputs.last_hidden_state.mean(dim=1).squeeze(0)  # [hidden_dim]
-            prompt_embeddings.append(embedding)
+        if self.embed_cache is not None:
+            for prompt in selected_prompts:
+                emb = torch.from_numpy(self.embed_cache[prompt]).float().to(device)
+                prompt_embeddings.append(emb)
+        else:
+            for prompt in selected_prompts:
+                tokens = self.tokenizer.encode(prompt, add_special_tokens=True)
+                tokens = torch.tensor(tokens).unsqueeze(0).to(device)
+                with torch.no_grad():
+                    outputs = self.bert_model(tokens)
+                embedding = outputs.last_hidden_state.mean(dim=1).squeeze(0)  # [hidden_dim]
+                prompt_embeddings.append(embedding)
+
+        # 与投影层权重保持同 dtype/device（在线编码分支可能输出 bf16）
+        proj_dtype = self.proj_prompt.weight.dtype
+        prompt_embeddings = [emb.to(device=self.proj_prompt.weight.device, dtype=proj_dtype)
+                             for emb in prompt_embeddings]
 
         # 投影提示嵌入到图像特征空间
         proj_embeddings = [self.proj_prompt(emb) for emb in prompt_embeddings]  # 列表包含[c]张量
@@ -1146,7 +1312,7 @@ class IceDreamer(nn.Module):
         super().__init__()
         self.num_forecast = num_forecast
         self.num_layers = len(depths)
-        self.text = TMEF()
+        self.text = TMEF(c=in_chans)
         # 当dims不为数组时，按2的幂设置
         if isinstance(dims, int):
             dims = [int(dims * 2 ** i_layer) for i_layer in range(self.num_layers)]

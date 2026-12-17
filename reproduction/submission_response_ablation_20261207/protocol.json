@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "arms": [
+    "residual_observation",
+    "residual_consistency"
+  ],
+  "unchanged_predictor": "experiments/deepseek_ablation/runs/uniform_routing_seed42/best.pt",
+  "reference_study": "experiments/semantic_response_repair_20261204",
+  "matching": "same212437 trainable tensors, initialization, train/validation windows, sample order, augmentation draws, optimizer, max epochs and early stopping as existing forecast-only and full-loss controls",
+  "weights": {
+    "residual_observation": {
+      "forecast": 1,
+      "physical": 0.001,
+      "latent": 0,
+      "coefficient": 0
+    },
+    "residual_consistency": {
+      "forecast": 1,
+      "physical": 0,
+      "latent": 0.001,
+      "coefficient": 0.01
+    }
+  },
+  "checkpoint": "validation MAE including epoch0;12 epochs max, patience4",
+  "test": "all81 origins, no test selection"
+}

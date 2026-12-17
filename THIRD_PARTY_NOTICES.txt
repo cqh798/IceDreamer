@@ -1,0 +1,12 @@
+Source attribution
+==================
+IceMamba: Wei Wang et al., Seasonal forecasting of Pan-Arctic sea ice with state space model.
+ https://doi.org/10.1038/s41612-025-01058-0
+ https://github.com/WeiWang31/IceMamba
+Visual Mamba: https://github.com/MzeroMiko/VMamba
+Mamba/selective scan: https://github.com/state-spaces/mamba
+DeepSeek-R1-Distill-Qwen-1.5B: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+ERA5: https://doi.org/10.1002/qj.3803
+ORAS5: https://doi.org/10.5194/os-15-779-2019
+NOAA/NSIDC SIC CDR version4: product citation is retained in the manuscript.
+Original copyright and license notices in incorporated source files are retained.

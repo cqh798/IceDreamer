@@ -1,0 +1,121 @@
+{
+  "role": "conditional process cues linked to measured antecedents",
+  "rules": [
+    {
+      "id": "cold_growth",
+      "statement": "Cold air and recent ice increase provide a thermodynamic growth context.",
+      "source": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "antecedents": [
+        {
+          "field": "sic_fraction",
+          "quantity": "change_1m",
+          "operator": ">",
+          "threshold": 0.01
+        },
+        {
+          "field": "air_temperature_c",
+          "quantity": "value",
+          "operator": "<",
+          "threshold": 0.0
+        }
+      ],
+      "combination": "AND"
+    },
+    {
+      "id": "surface_warming",
+      "statement": "Joint warm air and ocean-surface anomalies provide a surface-melt preconditioning context.",
+      "source": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "antecedents": [
+        {
+          "field": "air_temperature_c",
+          "quantity": "monthly_z",
+          "operator": ">",
+          "threshold": 0.5
+        },
+        {
+          "field": "sea_surface_temperature_c",
+          "quantity": "monthly_z",
+          "operator": ">",
+          "threshold": 0.5
+        }
+      ],
+      "combination": "AND"
+    },
+    {
+      "id": "radiative_input",
+      "statement": "Above-reference net shortwave input supplies a radiative energy cue for the ice surface.",
+      "source": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "antecedents": [
+        {
+          "field": "net_shortwave_index",
+          "quantity": "monthly_z",
+          "operator": ">",
+          "threshold": 1.0
+        }
+      ],
+      "combination": "AND"
+    },
+    {
+      "id": "ocean_memory",
+      "statement": "An above-reference upper-ocean heat reservoir supplies a slow thermal-memory cue.",
+      "source": "https://www.ecmwf.int/en/forecasts/dataset/ocean-reanalysis-system-5",
+      "antecedents": [
+        {
+          "field": "upper300_ocean_heat_index",
+          "quantity": "monthly_z",
+          "operator": ">",
+          "threshold": 1.0
+        }
+      ],
+      "combination": "AND"
+    },
+    {
+      "id": "mixing_context",
+      "statement": "Deep mixed layers with an anomalous heat reservoir identify a vertical-exchange context.",
+      "source": "https://www.ecmwf.int/en/forecasts/dataset/ocean-reanalysis-system-5",
+      "antecedents": [
+        {
+          "field": "mixed_layer_depth_density003_m",
+          "quantity": "monthly_z",
+          "operator": ">",
+          "threshold": 1.0
+        },
+        {
+          "field": "upper700_ocean_heat_index",
+          "quantity": "monthly_z",
+          "operator": ">",
+          "threshold": 0.5
+        }
+      ],
+      "combination": "AND"
+    },
+    {
+      "id": "wind_marginal_ice",
+      "statement": "Strong winds over marginal ice identify a setting for ice redistribution.",
+      "source": "https://nsidc.org/learn/parts-cryosphere/sea-ice/science-sea-ice",
+      "antecedents": [
+        {
+          "field": "surface_wind_speed_ms",
+          "quantity": "monthly_z",
+          "operator": ">",
+          "threshold": 1.0
+        },
+        {
+          "field": "marginal_ice_fraction",
+          "quantity": "value",
+          "operator": ">",
+          "threshold": 0.05
+        }
+      ],
+      "combination": "AND"
+    }
+  ],
+  "activation_thresholds": {
+    "cold_growth": "delta1 SIC > 0.01 and air temperature <0 degC",
+    "surface_warming": "air and SST z > 0.5",
+    "radiative_input": "net-shortwave z>1",
+    "ocean_memory": "OHC300 z>1",
+    "mixing_context": "MLD003 z>1 and OHC700 z>0.5",
+    "wind_marginal_ice": "surface wind z>1 and marginal-ice ocean fraction>0.05"
+  }
+}

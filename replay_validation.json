@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "all_initial_parameters_identical": true,
+  "parameters": 69225447,
+  "actual_test_input_shape": [
+    41,
+    448,
+    304
+  ],
+  "forecast_output_shape": [
+    4,
+    448,
+    304
+  ],
+  "max_absolute_prediction_difference": 0.0,
+  "seed": 42
+}

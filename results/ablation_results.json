@@ -1,0 +1,2767 @@
+{
+  "status": "complete",
+  "fixed_encoder": "DeepSeek-R1-Distill-Qwen-1.5B",
+  "primary_arm": "full",
+  "completed_test_results": 39,
+  "expected_test_results": 39,
+  "all_runs": [
+    {
+      "arm": "full",
+      "seed": 42,
+      "MAE_percent": 2.3074947070252536,
+      "RMSE_percent": 8.8580643266248,
+      "IIEE_million_km2": 1.0180632716049383,
+      "ACC_percent": 71.28498250777238,
+      "best_epoch": 31,
+      "reused_previous_result": true,
+      "source_directory": "experiments/corpus_llm_ablation/runs/full_deepseek_seed42"
+    },
+    {
+      "arm": "full",
+      "seed": 43,
+      "MAE_percent": 2.337388099447479,
+      "RMSE_percent": 8.927271864056323,
+      "IIEE_million_km2": 1.035054012345679,
+      "ACC_percent": 70.47781322321613,
+      "best_epoch": 33,
+      "reused_previous_result": true,
+      "source_directory": "experiments/corpus_llm_ablation/runs/full_deepseek_seed43"
+    },
+    {
+      "arm": "full",
+      "seed": 44,
+      "MAE_percent": 2.3077469943952487,
+      "RMSE_percent": 8.991670549510367,
+      "IIEE_million_km2": 1.0212191358024691,
+      "ACC_percent": 70.26613919009766,
+      "best_epoch": 41,
+      "reused_previous_result": true,
+      "source_directory": "experiments/corpus_llm_ablation/runs/full_deepseek_seed44"
+    },
+    {
+      "arm": "no_text",
+      "seed": 42,
+      "MAE_percent": 2.300978907565288,
+      "RMSE_percent": 8.855729512055714,
+      "IIEE_million_km2": 1.0188329475308642,
+      "ACC_percent": 71.81263571213483,
+      "best_epoch": 41,
+      "reused_previous_result": true,
+      "source_directory": "experiments/corpus_llm_ablation/runs/no_text_seed42"
+    },
+    {
+      "arm": "no_text",
+      "seed": 43,
+      "MAE_percent": 2.3598657643327092,
+      "RMSE_percent": 9.141767755291696,
+      "IIEE_million_km2": 1.045559413580247,
+      "ACC_percent": 69.43345179638744,
+      "best_epoch": 43,
+      "reused_previous_result": true,
+      "source_directory": "experiments/corpus_llm_ablation/runs/no_text_seed43"
+    },
+    {
+      "arm": "no_text",
+      "seed": 44,
+      "MAE_percent": 2.3264562821215224,
+      "RMSE_percent": 8.941513323855581,
+      "IIEE_million_km2": 1.0383854166666668,
+      "ACC_percent": 71.41987653579339,
+      "best_epoch": 33,
+      "reused_previous_result": true,
+      "source_directory": "experiments/corpus_llm_ablation/runs/no_text_seed44"
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 42,
+      "MAE_percent": 2.3321171085036716,
+      "RMSE_percent": 8.999630568705664,
+      "IIEE_million_km2": 1.0347935956790124,
+      "ACC_percent": 70.72095627865215,
+      "best_epoch": 32,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_calendar_seed42"
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 43,
+      "MAE_percent": 2.3444467593584197,
+      "RMSE_percent": 9.080704195021474,
+      "IIEE_million_km2": 1.0441917438271606,
+      "ACC_percent": 70.14694563086404,
+      "best_epoch": 56,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_calendar_seed43"
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 44,
+      "MAE_percent": 2.382450621678418,
+      "RMSE_percent": 8.984606450123708,
+      "IIEE_million_km2": 1.05875,
+      "ACC_percent": 70.76865940230297,
+      "best_epoch": 23,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_calendar_seed44"
+    },
+    {
+      "arm": "without_process",
+      "seed": 42,
+      "MAE_percent": 2.355820749586366,
+      "RMSE_percent": 9.119969412342998,
+      "IIEE_million_km2": 1.0489853395061728,
+      "ACC_percent": 70.0507513495806,
+      "best_epoch": 47,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_process_seed42"
+    },
+    {
+      "arm": "without_process",
+      "seed": 43,
+      "MAE_percent": 2.3639360789183708,
+      "RMSE_percent": 9.054306021862295,
+      "IIEE_million_km2": 1.0463117283950618,
+      "ACC_percent": 70.06079230299862,
+      "best_epoch": 31,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_process_seed43"
+    },
+    {
+      "arm": "without_process",
+      "seed": 44,
+      "MAE_percent": 2.330576062553946,
+      "RMSE_percent": 9.074677696688424,
+      "IIEE_million_km2": 1.0344483024691358,
+      "ACC_percent": 69.63645988813967,
+      "best_epoch": 41,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_process_seed44"
+    },
+    {
+      "arm": "without_regions",
+      "seed": 42,
+      "MAE_percent": 2.337786972537439,
+      "RMSE_percent": 8.967915487585268,
+      "IIEE_million_km2": 1.0413425925925925,
+      "ACC_percent": 70.62398018160366,
+      "best_epoch": 31,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_regions_seed42"
+    },
+    {
+      "arm": "without_regions",
+      "seed": 43,
+      "MAE_percent": 2.361577657634472,
+      "RMSE_percent": 9.087212923340124,
+      "IIEE_million_km2": 1.0563676697530864,
+      "ACC_percent": 69.76009312743781,
+      "best_epoch": 41,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_regions_seed43"
+    },
+    {
+      "arm": "without_regions",
+      "seed": 44,
+      "MAE_percent": 2.3453488016066446,
+      "RMSE_percent": 9.057775817570194,
+      "IIEE_million_km2": 1.0435609567901234,
+      "ACC_percent": 69.6017566549723,
+      "best_epoch": 41,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_regions_seed44"
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 42,
+      "MAE_percent": 2.3173973581268954,
+      "RMSE_percent": 8.894908695886325,
+      "IIEE_million_km2": 1.034951774691358,
+      "ACC_percent": 71.17799428643806,
+      "best_epoch": 32,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_tendency_seed42"
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 43,
+      "MAE_percent": 2.3232025169640425,
+      "RMSE_percent": 8.98978552449379,
+      "IIEE_million_km2": 1.0331057098765433,
+      "ACC_percent": 70.0875045117516,
+      "best_epoch": 44,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_tendency_seed43"
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 44,
+      "MAE_percent": 2.31467067613892,
+      "RMSE_percent": 8.806884698378461,
+      "IIEE_million_km2": 1.0234992283950617,
+      "ACC_percent": 72.34068823580533,
+      "best_epoch": 34,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/without_tendency_seed44"
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 42,
+      "MAE_percent": 2.3179894513024397,
+      "RMSE_percent": 8.919032487288364,
+      "IIEE_million_km2": 1.0230131172839507,
+      "ACC_percent": 71.45588377676907,
+      "best_epoch": 31,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/repaired_global_seed42"
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 43,
+      "MAE_percent": 2.344386764853782,
+      "RMSE_percent": 9.063695537334414,
+      "IIEE_million_km2": 1.041099537037037,
+      "ACC_percent": 69.53989668304233,
+      "best_epoch": 51,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/repaired_global_seed43"
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 44,
+      "MAE_percent": 2.3111078048792253,
+      "RMSE_percent": 8.876300735079315,
+      "IIEE_million_km2": 1.0286361882716049,
+      "ACC_percent": 71.00263697477955,
+      "best_epoch": 34,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/repaired_global_seed44"
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 42,
+      "MAE_percent": 2.3293433302304845,
+      "RMSE_percent": 8.975974584507979,
+      "IIEE_million_km2": 1.0346739969135803,
+      "ACC_percent": 70.39424624299846,
+      "best_epoch": 41,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/stale_12m_seed42"
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 43,
+      "MAE_percent": 2.3050039474549653,
+      "RMSE_percent": 8.889621150943713,
+      "IIEE_million_km2": 1.0281520061728395,
+      "ACC_percent": 71.07420855363628,
+      "best_epoch": 54,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/stale_12m_seed43"
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 44,
+      "MAE_percent": 2.327615633965503,
+      "RMSE_percent": 8.927079424748758,
+      "IIEE_million_km2": 1.033287037037037,
+      "ACC_percent": 70.85559581617537,
+      "best_epoch": 31,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/stale_12m_seed44"
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 42,
+      "MAE_percent": 2.3108220386099045,
+      "RMSE_percent": 8.878450314488038,
+      "IIEE_million_km2": 1.02328125,
+      "ACC_percent": 71.30847113336547,
+      "best_epoch": 41,
+      "reused_previous_result": true,
+      "source_directory": "experiments/corpus_llm_ablation/runs/numeric_control_seed42"
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 43,
+      "MAE_percent": 2.3535983342778786,
+      "RMSE_percent": 9.159360106465181,
+      "IIEE_million_km2": 1.028653549382716,
+      "ACC_percent": 68.127029580562,
+      "best_epoch": 57,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/numeric_control_seed43"
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 44,
+      "MAE_percent": 2.3353833583054184,
+      "RMSE_percent": 9.0058307057326,
+      "IIEE_million_km2": 1.0248668981481481,
+      "ACC_percent": 69.16932766535932,
+      "best_epoch": 32,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/numeric_control_seed44"
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 42,
+      "MAE_percent": 2.3004751946904083,
+      "RMSE_percent": 8.850489296729585,
+      "IIEE_million_km2": 1.0180478395061727,
+      "ACC_percent": 71.08078055464975,
+      "best_epoch": 32,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/uniform_routing_seed42"
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 43,
+      "MAE_percent": 2.310459252872344,
+      "RMSE_percent": 8.830079538961245,
+      "IIEE_million_km2": 1.0200810185185185,
+      "ACC_percent": 70.92495183395538,
+      "best_epoch": 33,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/uniform_routing_seed43"
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 44,
+      "MAE_percent": 2.2943038132188738,
+      "RMSE_percent": 8.882843352980654,
+      "IIEE_million_km2": 1.0193730709876543,
+      "ACC_percent": 71.31510295223237,
+      "best_epoch": 41,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/uniform_routing_seed44"
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 42,
+      "MAE_percent": 2.3621218436036897,
+      "RMSE_percent": 9.04737455072823,
+      "IIEE_million_km2": 1.048659336419753,
+      "ACC_percent": 70.1543814772744,
+      "best_epoch": 32,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/no_spatial_context_seed42"
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 43,
+      "MAE_percent": 2.3689194586984517,
+      "RMSE_percent": 9.032164125551812,
+      "IIEE_million_km2": 1.0444270833333333,
+      "ACC_percent": 70.68828527226216,
+      "best_epoch": 38,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/no_spatial_context_seed43"
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 44,
+      "MAE_percent": 2.3317923711990507,
+      "RMSE_percent": 9.018032989957014,
+      "IIEE_million_km2": 1.0408333333333333,
+      "ACC_percent": 70.54373511882144,
+      "best_epoch": 60,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/no_spatial_context_seed44"
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 42,
+      "MAE_percent": 2.3424284359661107,
+      "RMSE_percent": 9.026906777994634,
+      "IIEE_million_km2": 1.0383757716049382,
+      "ACC_percent": 70.86732922347441,
+      "best_epoch": 35,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/local_context_only_seed42"
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 43,
+      "MAE_percent": 2.3683894630631483,
+      "RMSE_percent": 9.108368060627367,
+      "IIEE_million_km2": 1.0519560185185184,
+      "ACC_percent": 70.48585874037587,
+      "best_epoch": 45,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/local_context_only_seed43"
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 44,
+      "MAE_percent": 2.3217659988858106,
+      "RMSE_percent": 8.99579036387593,
+      "IIEE_million_km2": 1.0302951388888888,
+      "ACC_percent": 70.63074456563106,
+      "best_epoch": 51,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/local_context_only_seed44"
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 42,
+      "MAE_percent": 2.310244508076814,
+      "RMSE_percent": 8.889369605989463,
+      "IIEE_million_km2": 1.0246855709876543,
+      "ACC_percent": 70.88796390005538,
+      "best_epoch": 36,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/global_context_only_seed42"
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 43,
+      "MAE_percent": 2.3100390544764533,
+      "RMSE_percent": 8.95298582376802,
+      "IIEE_million_km2": 1.0182060185185184,
+      "ACC_percent": 70.59337138867225,
+      "best_epoch": 59,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/global_context_only_seed43"
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 44,
+      "MAE_percent": 2.3272221373405184,
+      "RMSE_percent": 9.032408913729812,
+      "IIEE_million_km2": 1.0292785493827161,
+      "ACC_percent": 69.74065097984975,
+      "best_epoch": 46,
+      "reused_previous_result": false,
+      "source_directory": "experiments/deepseek_ablation/runs/global_context_only_seed44"
+    }
+  ],
+  "seed_statistics": {
+    "full": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.317543266955994,
+        "sample_std": 0.01718659200337853
+      },
+      "RMSE_percent": {
+        "mean": 8.925668913397162,
+        "sample_std": 0.06681753352637826
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0247788065843622,
+        "sample_std": 0.009037408908883368
+      },
+      "ACC_percent": {
+        "mean": 70.67631164036204,
+        "sample_std": 0.5376445319164771
+      }
+    },
+    "no_text": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.329100318006507,
+        "sample_std": 0.02953233260864283
+      },
+      "RMSE_percent": {
+        "mean": 8.979670197067664,
+        "sample_std": 0.14678702046970604
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0342592592592594,
+        "sample_std": 0.013832746585014554
+      },
+      "ACC_percent": {
+        "mean": 70.88865468143855,
+        "sample_std": 1.275451496586959
+      }
+    },
+    "without_calendar": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3530048298468365,
+        "sample_std": 0.026235397176174506
+      },
+      "RMSE_percent": {
+        "mean": 9.021647071283615,
+        "sample_std": 0.05169370302979556
+      },
+      "IIEE_million_km2": {
+        "mean": 1.045911779835391,
+        "sample_std": 0.012070468917977714
+      },
+      "ACC_percent": {
+        "mean": 70.54552043727305,
+        "sample_std": 0.34599899454983934
+      }
+    },
+    "without_process": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3501109636862276,
+        "sample_std": 0.017397526095044094
+      },
+      "RMSE_percent": {
+        "mean": 9.082984376964573,
+        "sample_std": 0.033610577431263035
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0432484567901235,
+        "sample_std": 0.00773751162508094
+      },
+      "ACC_percent": {
+        "mean": 69.91600118023962,
+        "sample_std": 0.24214191227061813
+      }
+    },
+    "without_regions": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3482378105928516,
+        "sample_std": 0.012155614095484223
+      },
+      "RMSE_percent": {
+        "mean": 9.037634742831862,
+        "sample_std": 0.06214673533768527
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0470904063786006,
+        "sample_std": 0.008110548484406017
+      },
+      "ACC_percent": {
+        "mean": 69.99527665467126,
+        "sample_std": 0.550198785177805
+      }
+    },
+    "without_tendency": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3184235170766194,
+        "sample_std": 0.0043575025655621215
+      },
+      "RMSE_percent": {
+        "mean": 8.897192972919525,
+        "sample_std": 0.09147180707513528
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0305189043209875,
+        "sample_std": 0.006148892290802646
+      },
+      "ACC_percent": {
+        "mean": 71.20206234466501,
+        "sample_std": 1.1267846631700607
+      }
+    },
+    "repaired_global": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3244946736784824,
+        "sample_std": 0.017567320025216264
+      },
+      "RMSE_percent": {
+        "mean": 8.953009586567365,
+        "sample_std": 0.09820914129865009
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0309162808641974,
+        "sample_std": 0.009256282274450415
+      },
+      "ACC_percent": {
+        "mean": 70.66613914486364,
+        "sample_std": 1.0013364709154677
+      }
+    },
+    "stale_12m": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.320654303883651,
+        "sample_std": 0.013581107313274707
+      },
+      "RMSE_percent": {
+        "mean": 8.930891720066816,
+        "sample_std": 0.043302760521456374
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0320376800411524,
+        "sample_std": 0.0034358056526747494
+      },
+      "ACC_percent": {
+        "mean": 70.77468353760337,
+        "sample_std": 0.34712718647458995
+      }
+    },
+    "numeric_control": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.333267910397734,
+        "sample_std": 0.021466467051102722
+      },
+      "RMSE_percent": {
+        "mean": 9.014547042228607,
+        "sample_std": 0.14065759381773213
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0256005658436214,
+        "sample_std": 0.002760271975715203
+      },
+      "ACC_percent": {
+        "mean": 69.5349427930956,
+        "sample_std": 1.6219273734351858
+      }
+    },
+    "uniform_routing": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3017460869272086,
+        "sample_std": 0.008152357506108343
+      },
+      "RMSE_percent": {
+        "mean": 8.85447072955716,
+        "sample_std": 0.026606275067905895
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0191673096707818,
+        "sample_std": 0.0010320889078474097
+      },
+      "ACC_percent": {
+        "mean": 71.1069451136125,
+        "sample_std": 0.1963871479564859
+      }
+    },
+    "no_spatial_context": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.354277891167064,
+        "sample_std": 0.019767418873441175
+      },
+      "RMSE_percent": {
+        "mean": 9.032523888745686,
+        "sample_std": 0.014674088363148804
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0446399176954733,
+        "sample_std": 0.003917340287292282
+      },
+      "ACC_percent": {
+        "mean": 70.46213395611933,
+        "sample_std": 0.27614738436446656
+      }
+    },
+    "local_context_only": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3441946326383563,
+        "sample_std": 0.02336185868007217
+      },
+      "RMSE_percent": {
+        "mean": 9.043688400832645,
+        "sample_std": 0.0581347710090314
+      },
+      "IIEE_million_km2": {
+        "mean": 1.0402089763374482,
+        "sample_std": 0.010946182269439837
+      },
+      "ACC_percent": {
+        "mean": 70.66131084316045,
+        "sample_std": 0.19256338011252527
+      }
+    },
+    "global_context_only": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "all_three_seeds": true,
+      "MAE_percent": {
+        "mean": 2.3158352332979284,
+        "sample_std": 0.009861883215280812
+      },
+      "RMSE_percent": {
+        "mean": 8.958254781162431,
+        "sample_std": 0.07166507045784322
+      },
+      "IIEE_million_km2": {
+        "mean": 1.024056712962963,
+        "sample_std": 0.00556298766366299
+      },
+      "ACC_percent": {
+        "mean": 70.40732875619246,
+        "sample_std": 0.595852859389551
+      }
+    }
+  },
+  "paired_seed_comparisons": [
+    {
+      "arm": "full",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.0,
+        "RMSE_percent": 0.0,
+        "IIEE_million_km2": 0.0
+      },
+      "ACC_change_percentage_points": 0.0
+    },
+    {
+      "arm": "full",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.0,
+        "RMSE_percent": 0.0,
+        "IIEE_million_km2": 0.0
+      },
+      "ACC_change_percentage_points": 0.0
+    },
+    {
+      "arm": "full",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.0,
+        "RMSE_percent": 0.0,
+        "IIEE_million_km2": 0.0
+      },
+      "ACC_change_percentage_points": 0.0
+    },
+    {
+      "arm": "no_text",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": -0.28237548888532726,
+        "RMSE_percent": -0.026358067439963676,
+        "IIEE_million_km2": 0.07560197360941542
+      },
+      "ACC_change_percentage_points": 0.5276532043624513
+    },
+    {
+      "arm": "no_text",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.961657368348185,
+        "RMSE_percent": 2.4027036983044394,
+        "IIEE_million_km2": 1.014961645408268
+      },
+      "ACC_change_percentage_points": -1.0443614268286865
+    },
+    {
+      "arm": "no_text",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.8107165894577018,
+        "RMSE_percent": -0.5578187654742004,
+        "IIEE_million_km2": 1.680959576879502
+      },
+      "ACC_change_percentage_points": 1.1537373456957312
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.067062100010638,
+        "RMSE_percent": 1.5981622718109583,
+        "IIEE_million_km2": 1.6433481631941627
+      },
+      "ACC_change_percentage_points": -0.5640262291202305
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.30198921234386983,
+        "RMSE_percent": 1.7186922645753857,
+        "IIEE_million_km2": 0.8828265358609916
+      },
+      "ACC_change_percentage_points": -0.3308675923520923
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 3.237080471325483,
+        "RMSE_percent": -0.07856270253410595,
+        "IIEE_million_km2": 3.675103891197589
+      },
+      "ACC_change_percentage_points": 0.5025202122053116
+    },
+    {
+      "arm": "without_process",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 2.094307840186235,
+        "RMSE_percent": 2.956685298965214,
+        "IIEE_million_km2": 3.037342448518652
+      },
+      "ACC_change_percentage_points": -1.2342311581917897
+    },
+    {
+      "arm": "without_process",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.1357968100020421,
+        "RMSE_percent": 1.4229896853197408,
+        "IIEE_million_km2": 1.0876452740731937
+      },
+      "ACC_change_percentage_points": -0.41702092021751014
+    },
+    {
+      "arm": "without_process",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.9892361777153799,
+        "RMSE_percent": 0.9231560111216125,
+        "IIEE_million_km2": 1.2954287873063806
+      },
+      "ACC_change_percentage_points": -0.6296793019579923
+    },
+    {
+      "arm": "without_regions",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.312777247980652,
+        "RMSE_percent": 1.2401260242634051,
+        "IIEE_million_km2": 2.28662811408129
+      },
+      "ACC_change_percentage_points": -0.6610023261687274
+    },
+    {
+      "arm": "without_regions",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.0348969515465098,
+        "RMSE_percent": 1.7916006336467474,
+        "IIEE_million_km2": 2.0591831105611087
+      },
+      "ACC_change_percentage_points": -0.7177200957783185
+    },
+    {
+      "arm": "without_regions",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.6293730336435601,
+        "RMSE_percent": 0.7351833866224867,
+        "IIEE_million_km2": 2.1877597279939485
+      },
+      "ACC_change_percentage_points": -0.6643825351253554
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.4291516280185952,
+        "RMSE_percent": 0.41594154098408587,
+        "IIEE_million_km2": 1.658885410903348
+      },
+      "ACC_change_percentage_points": -0.10698822133431918
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": -0.606898892263109,
+        "RMSE_percent": 0.7002549198615178,
+        "IIEE_million_km2": -0.18823196141431123
+      },
+      "ACC_change_percentage_points": -0.3903087114645274
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.30001909916843705,
+        "RMSE_percent": -2.0550780871522076,
+        "IIEE_million_km2": 0.2232716282584008
+      },
+      "ACC_change_percentage_points": 2.07454904570767
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.4548111961095498,
+        "RMSE_percent": 0.6882785946847377,
+        "IIEE_million_km2": 0.48620216611971684
+      },
+      "ACC_change_percentage_points": 0.1709012689966869
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.29942247964544705,
+        "RMSE_percent": 1.5281675673771211,
+        "IIEE_million_km2": 0.5840781852202471
+      },
+      "ACC_change_percentage_points": -0.9379165401738021
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.14563166985544435,
+        "RMSE_percent": -1.2830743052227833,
+        "IIEE_million_km2": 0.7262939176426052
+      },
+      "ACC_change_percentage_points": 0.7364977846818874
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.9468547485162977,
+        "RMSE_percent": 1.3311063629191953,
+        "IIEE_million_km2": 1.63160048809696
+      },
+      "ACC_change_percentage_points": -0.8907362647739205
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": -1.3854845928311499,
+        "RMSE_percent": -0.42174937299940723,
+        "IIEE_million_km2": -0.6668257009310988
+      },
+      "ACC_change_percentage_points": 0.596395330420151
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.8609539788594087,
+        "RMSE_percent": -0.7183439874265228,
+        "IIEE_million_km2": 1.1817151492255393
+      },
+      "ACC_change_percentage_points": 0.5894566260777054
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.14419671579400561,
+        "RMSE_percent": 0.23014043600883657,
+        "IIEE_million_km2": 0.5125396957731042
+      },
+      "ACC_change_percentage_points": 0.02348862559308884
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.6935191821260435,
+        "RMSE_percent": 2.5997667142109804,
+        "IIEE_million_km2": -0.618369948487815
+      },
+      "ACC_change_percentage_points": -2.350783642654136
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.1975473904760499,
+        "RMSE_percent": 0.15748081676552134,
+        "IIEE_million_km2": 0.3571968265961438
+      },
+      "ACC_change_percentage_points": -1.0968115247383423
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": -0.30420491598416916,
+        "RMSE_percent": -0.08551563429549526,
+        "IIEE_million_km2": -0.001515829044810258
+      },
+      "ACC_change_percentage_points": -0.20420195312263445
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": -1.1520913699141477,
+        "RMSE_percent": -1.0887125045043269,
+        "IIEE_million_km2": -1.4465905787107844
+      },
+      "ACC_change_percentage_points": 0.44713861073924477
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": -0.5825240465711323,
+        "RMSE_percent": -1.2103112089181165,
+        "IIEE_million_km2": -0.1807706837929779
+      },
+      "ACC_change_percentage_points": 1.0489637621347043
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 2.367378629824014,
+        "RMSE_percent": 2.1371511554100784,
+        "IIEE_million_km2": 3.0053205599472372
+      },
+      "ACC_change_percentage_points": -1.130601030497985
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.3489997342942848,
+        "RMSE_percent": 1.1749643462502255,
+        "IIEE_million_km2": 0.9055634658535995
+      },
+      "ACC_change_percentage_points": 0.21047204904603234
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.0419416366785557,
+        "RMSE_percent": 0.2931873482406722,
+        "IIEE_million_km2": 1.9206649036645194
+      },
+      "ACC_change_percentage_points": 0.2775959287237839
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.5139245535211878,
+        "RMSE_percent": 1.9060874378880008,
+        "IIEE_million_km2": 1.9952099802184269
+      },
+      "ACC_change_percentage_points": -0.41765328429796966
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 1.326325038747208,
+        "RMSE_percent": 2.0285726628331733,
+        "IIEE_million_km2": 1.6329588573387923
+      },
+      "ACC_change_percentage_points": 0.008045517159743554
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.6074757988899752,
+        "RMSE_percent": 0.04581811959054802,
+        "IIEE_million_km2": 0.888741972043813
+      },
+      "ACC_change_percentage_points": 0.3646053755334009
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 42,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.11916824958204393,
+        "RMSE_percent": 0.35340993483833666,
+        "IIEE_million_km2": 0.6504801388499434
+      },
+      "ACC_change_percentage_points": -0.39701860771700126
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 43,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": -1.1700686324830059,
+        "RMSE_percent": 0.288038273094715,
+        "IIEE_million_km2": -1.6277405455372378
+      },
+      "ACC_change_percentage_points": 0.11555816545612174
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 44,
+      "relative_error_change_vs_full_percent": {
+        "MAE_percent": 0.8439028625134561,
+        "RMSE_percent": 0.45306780308652833,
+        "IIEE_million_km2": 0.7891953154514606
+      },
+      "ACC_change_percentage_points": -0.5254882102479144
+    }
+  ],
+  "paired_bootstrap_vs_full": {
+    "no_text": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.011557051050512763,
+      "percentile_95_interval": [
+        -0.023517619522262723,
+        0.049554145923189415
+      ]
+    },
+    "without_calendar": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.035461562890842506,
+      "percentile_95_interval": [
+        -0.0028215790324673568,
+        0.07925002404773697
+      ]
+    },
+    "without_process": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.032567696730233645,
+      "percentile_95_interval": [
+        0.0031641740628662756,
+        0.05870246236733298
+      ]
+    },
+    "without_regions": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.030694543636858383,
+      "percentile_95_interval": [
+        0.00040862389876327186,
+        0.05801610716087209
+      ]
+    },
+    "without_tendency": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.0008802501206256283,
+      "percentile_95_interval": [
+        -0.03713624195151526,
+        0.03790416802238743
+      ]
+    },
+    "repaired_global": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.006951406722488863,
+      "percentile_95_interval": [
+        -0.030719083297454843,
+        0.045655423528658166
+      ]
+    },
+    "stale_12m": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.0031110369276574706,
+      "percentile_95_interval": [
+        -0.04228840955429164,
+        0.03847351365234739
+      ]
+    },
+    "numeric_control": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.015724643441739895,
+      "percentile_95_interval": [
+        -0.026560938611158418,
+        0.062255787618334404
+      ]
+    },
+    "uniform_routing": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": -0.015797180028785007,
+      "percentile_95_interval": [
+        -0.05190316694909645,
+        0.014703667809484407
+      ]
+    },
+    "no_spatial_context": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.03673462421107017,
+      "percentile_95_interval": [
+        -0.004582777995155065,
+        0.07248047976032587
+      ]
+    },
+    "local_context_only": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": 0.026651365682362923,
+      "percentile_95_interval": [
+        0.003090881996130932,
+        0.04837636905128767
+      ]
+    },
+    "global_context_only": {
+      "method": "paired hierarchical bootstrap over seeds and common forecast-origin-year blocks;10000 draws",
+      "difference_MAE_percentage_points_vs_full": -0.001708033658065123,
+      "percentile_95_interval": [
+        -0.034111381235275066,
+        0.027281559009817245
+      ]
+    }
+  },
+  "validation_checkpoints": [
+    {
+      "arm": "full",
+      "seed": 42,
+      "best_epoch": 31,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.377909441329104,
+        "RMSE_percent": 8.979150335402883,
+        "IIEE_million_km2": 1.011908143939394,
+        "ACC_percent": 65.25347364463833,
+        "by_lead": {
+          "MAE_percent": [
+            1.9450449833216965,
+            2.415409402947915,
+            2.567500035810827,
+            2.583683343235978
+          ],
+          "RMSE_percent": [
+            7.314426391193539,
+            9.037117475333812,
+            9.614055798457606,
+            9.741671745241378
+          ],
+          "IIEE_million_km2": [
+            0.7979166666666667,
+            1.0336742424242424,
+            1.0953219696969698,
+            1.120719696969697
+          ],
+          "ACC_percent": [
+            77.75881628575594,
+            64.21064299231234,
+            59.95810092037001,
+            58.71725610629771
+          ]
+        }
+      }
+    },
+    {
+      "arm": "full",
+      "seed": 43,
+      "best_epoch": 33,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3711985860181706,
+        "RMSE_percent": 8.966380615007944,
+        "IIEE_million_km2": 1.0108238636363636,
+        "ACC_percent": 65.24153446350427,
+        "by_lead": {
+          "MAE_percent": [
+            1.955542565773662,
+            2.382820636278698,
+            2.5253117815469754,
+            2.621119360473346
+          ],
+          "RMSE_percent": [
+            7.227947416005318,
+            9.028386816232597,
+            9.56836227823461,
+            9.812001645594922
+          ],
+          "IIEE_million_km2": [
+            0.7938446969696971,
+            1.0102272727272728,
+            1.1042424242424242,
+            1.1349810606060606
+          ],
+          "ACC_percent": [
+            78.13171707865467,
+            65.0680904697706,
+            60.71225738941466,
+            56.35662583124077
+          ]
+        }
+      }
+    },
+    {
+      "arm": "full",
+      "seed": 44,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.371813394374352,
+        "RMSE_percent": 9.090047406021553,
+        "IIEE_million_km2": 1.012410037878788,
+        "ACC_percent": 64.1804898028147,
+        "by_lead": {
+          "MAE_percent": [
+            1.9658488936622882,
+            2.412934165869194,
+            2.5584339463170074,
+            2.5500365716489193
+          ],
+          "RMSE_percent": [
+            7.473715563739372,
+            9.23641342009716,
+            9.751577355032373,
+            9.708492636298665
+          ],
+          "IIEE_million_km2": [
+            0.7998484848484848,
+            1.038901515151515,
+            1.100530303030303,
+            1.1103598484848485
+          ],
+          "ACC_percent": [
+            77.06757322151103,
+            63.26060451322748,
+            58.351281443178316,
+            56.816289807963635
+          ]
+        }
+      }
+    },
+    {
+      "arm": "no_text",
+      "seed": 42,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.372022147528585,
+        "RMSE_percent": 9.034750840046561,
+        "IIEE_million_km2": 1.0249431818181818,
+        "ACC_percent": 65.17079005918168,
+        "by_lead": {
+          "MAE_percent": [
+            1.9461164494500034,
+            2.3841776235054053,
+            2.5514650926803224,
+            2.60632942447861
+          ],
+          "RMSE_percent": [
+            7.339334428516666,
+            9.057720582226635,
+            9.664626911745444,
+            9.858688839006525
+          ],
+          "IIEE_million_km2": [
+            0.8004545454545455,
+            1.0376893939393939,
+            1.1292613636363635,
+            1.1323674242424242
+          ],
+          "ACC_percent": [
+            77.58804423709252,
+            65.05636194560347,
+            60.337063040635165,
+            57.307968856993995
+          ]
+        }
+      }
+    },
+    {
+      "arm": "no_text",
+      "seed": 43,
+      "best_epoch": 43,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.447923453168389,
+        "RMSE_percent": 9.305040728695738,
+        "IIEE_million_km2": 1.043068181818182,
+        "ACC_percent": 62.9009886951856,
+        "by_lead": {
+          "MAE_percent": [
+            2.0145336401134695,
+            2.4646466751707043,
+            2.6117336638371333,
+            2.700779833552248
+          ],
+          "RMSE_percent": [
+            7.530986663785637,
+            9.360939172101958,
+            9.86308854558515,
+            10.232872220387733
+          ],
+          "IIEE_million_km2": [
+            0.8124810606060606,
+            1.0453977272727273,
+            1.1409090909090909,
+            1.1734848484848486
+          ],
+          "ACC_percent": [
+            76.24029644557126,
+            62.78370629578256,
+            57.75900582496695,
+            54.493741675876485
+          ]
+        }
+      }
+    },
+    {
+      "arm": "no_text",
+      "seed": 44,
+      "best_epoch": 33,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.4286276727534473,
+        "RMSE_percent": 9.199401557671159,
+        "IIEE_million_km2": 1.0324905303030303,
+        "ACC_percent": 63.71659795733723,
+        "by_lead": {
+          "MAE_percent": [
+            1.9975203669766646,
+            2.447894749884635,
+            2.63034599956048,
+            2.638749574592009
+          ],
+          "RMSE_percent": [
+            7.47965079257493,
+            9.250811629864252,
+            9.88934909767574,
+            9.959620410002163
+          ],
+          "IIEE_million_km2": [
+            0.8164962121212122,
+            1.0380871212121212,
+            1.1502651515151516,
+            1.1251136363636365
+          ],
+          "ACC_percent": [
+            76.5719723257204,
+            63.221215702287914,
+            57.763416601207204,
+            57.091525162554625
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 42,
+      "best_epoch": 32,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3677189034662045,
+        "RMSE_percent": 9.008823536538857,
+        "IIEE_million_km2": 1.0066714015151517,
+        "ACC_percent": 65.26236088329823,
+        "by_lead": {
+          "MAE_percent": [
+            1.9513457292450804,
+            2.3975510954595327,
+            2.546178270745145,
+            2.57580051841506
+          ],
+          "RMSE_percent": [
+            7.3553398548427715,
+            9.105556692957897,
+            9.64600366343451,
+            9.725123768162803
+          ],
+          "IIEE_million_km2": [
+            0.7851515151515152,
+            1.016590909090909,
+            1.1112310606060607,
+            1.1137121212121213
+          ],
+          "ACC_percent": [
+            77.7980461503087,
+            64.96909194888399,
+            59.40568319210647,
+            57.92060971729054
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 43,
+      "best_epoch": 56,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.381249452835551,
+        "RMSE_percent": 9.050598482188299,
+        "IIEE_million_km2": 1.0222537878787878,
+        "ACC_percent": 64.69475836744608,
+        "by_lead": {
+          "MAE_percent": [
+            1.9487062698446849,
+            2.4382139946684758,
+            2.559613642108132,
+            2.578463904720911
+          ],
+          "RMSE_percent": [
+            7.343728931432645,
+            9.173884221196884,
+            9.705239142711802,
+            9.765815808402555
+          ],
+          "IIEE_million_km2": [
+            0.7987689393939394,
+            1.034659090909091,
+            1.1243371212121214,
+            1.13125
+          ],
+          "ACC_percent": [
+            77.83773308435464,
+            64.17856470780788,
+            58.733867709599586,
+            56.879473560394565
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_calendar",
+      "seed": 44,
+      "best_epoch": 23,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.4732183607821647,
+        "RMSE_percent": 9.19712792310315,
+        "IIEE_million_km2": 1.0472206439393938,
+        "ACC_percent": 63.4541368994338,
+        "by_lead": {
+          "MAE_percent": [
+            2.101207549283434,
+            2.447731290654626,
+            2.664748405288827,
+            2.679186197901773
+          ],
+          "RMSE_percent": [
+            7.600810570849366,
+            9.183278644961668,
+            9.919559365193827,
+            9.891716844468688
+          ],
+          "IIEE_million_km2": [
+            0.8502083333333333,
+            1.0287689393939394,
+            1.1506439393939394,
+            1.1592613636363636
+          ],
+          "ACC_percent": [
+            75.34507418875411,
+            63.89961211338151,
+            57.56682984905896,
+            57.10453806597929
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_process",
+      "seed": 42,
+      "best_epoch": 47,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.42919818028621,
+        "RMSE_percent": 9.301104683796336,
+        "IIEE_million_km2": 1.0314157196969698,
+        "ACC_percent": 63.91729685476679,
+        "by_lead": {
+          "MAE_percent": [
+            1.946113260004118,
+            2.4166157906675316,
+            2.6070326096703673,
+            2.747031060802824
+          ],
+          "RMSE_percent": [
+            7.389844039379153,
+            9.237635706888096,
+            9.942534964780377,
+            10.35589124365212
+          ],
+          "IIEE_million_km2": [
+            0.8014204545454545,
+            1.0389204545454545,
+            1.125435606060606,
+            1.1598863636363637
+          ],
+          "ACC_percent": [
+            77.9165725156181,
+            64.89489199346285,
+            57.60850019056307,
+            54.48909004783987
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_process",
+      "seed": 43,
+      "best_epoch": 31,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.407483773911121,
+        "RMSE_percent": 9.078593573755223,
+        "IIEE_million_km2": 1.0273058712121212,
+        "ACC_percent": 64.24513048697963,
+        "by_lead": {
+          "MAE_percent": [
+            1.9641125954957945,
+            2.4474898632050053,
+            2.5922828862991643,
+            2.626049750644519
+          ],
+          "RMSE_percent": [
+            7.386780348840665,
+            9.200393172668631,
+            9.738802581195285,
+            9.778926880824718
+          ],
+          "IIEE_million_km2": [
+            0.801534090909091,
+            1.029564393939394,
+            1.126969696969697,
+            1.151155303030303
+          ],
+          "ACC_percent": [
+            77.36818130063577,
+            63.30727811183897,
+            58.23203396444714,
+            57.16442308361182
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_process",
+      "seed": 44,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.391783106552666,
+        "RMSE_percent": 9.15555832056448,
+        "IIEE_million_km2": 1.0207670454545454,
+        "ACC_percent": 63.285246992480396,
+        "by_lead": {
+          "MAE_percent": [
+            1.9510007173283372,
+            2.4457137348385416,
+            2.5837452244574424,
+            2.5866727495863424
+          ],
+          "RMSE_percent": [
+            7.379683398739531,
+            9.341154363266705,
+            9.839473557162632,
+            9.836913177360005
+          ],
+          "IIEE_million_km2": [
+            0.7897537878787878,
+            1.0364393939393939,
+            1.1016287878787878,
+            1.1552462121212121
+          ],
+          "ACC_percent": [
+            77.25175012104474,
+            61.39696158053951,
+            57.052969102239594,
+            56.56490680200146
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_regions",
+      "seed": 42,
+      "best_epoch": 31,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.394594195640521,
+        "RMSE_percent": 9.023368716384491,
+        "IIEE_million_km2": 1.0178503787878788,
+        "ACC_percent": 65.02313349883691,
+        "by_lead": {
+          "MAE_percent": [
+            1.9084453264394605,
+            2.4319180881783917,
+            2.6345455478183655,
+            2.603467820125865
+          ],
+          "RMSE_percent": [
+            7.134033837589373,
+            9.070419337023973,
+            9.84965808742827,
+            9.772513585702274
+          ],
+          "IIEE_million_km2": [
+            0.7781439393939394,
+            1.0311931818181819,
+            1.1284280303030303,
+            1.1336363636363636
+          ],
+          "ACC_percent": [
+            79.12143687440295,
+            64.59304174344706,
+            57.658068230709915,
+            57.74556413423196
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_regions",
+      "seed": 43,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.431211959630696,
+        "RMSE_percent": 9.20918522968219,
+        "IIEE_million_km2": 1.0442329545454545,
+        "ACC_percent": 64.12544098795374,
+        "by_lead": {
+          "MAE_percent": [
+            1.9474095184790006,
+            2.500565894536193,
+            2.5961379778511637,
+            2.6807344476564285
+          ],
+          "RMSE_percent": [
+            7.313596598679228,
+            9.391142002399954,
+            9.789783782968966,
+            10.085348806246179
+          ],
+          "IIEE_million_km2": [
+            0.8081818181818181,
+            1.0722916666666666,
+            1.1359848484848485,
+            1.1604734848484848
+          ],
+          "ACC_percent": [
+            77.92993666688884,
+            63.009528635761924,
+            59.34527206132201,
+            55.692968097801966
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_regions",
+      "seed": 44,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.4169186926814215,
+        "RMSE_percent": 9.191416112580015,
+        "IIEE_million_km2": 1.029308712121212,
+        "ACC_percent": 64.23355382015065,
+        "by_lead": {
+          "MAE_percent": [
+            1.9456643360481152,
+            2.466946708265525,
+            2.6090688198368723,
+            2.645994906575173
+          ],
+          "RMSE_percent": [
+            7.341061945868301,
+            9.302574058948336,
+            9.877639933943213,
+            9.996583183191058
+          ],
+          "IIEE_million_km2": [
+            0.7948674242424243,
+            1.0455492424242425,
+            1.1034659090909091,
+            1.1733522727272727
+          ],
+          "ACC_percent": [
+            77.86466179057898,
+            63.23031198994392,
+            58.116690104701604,
+            57.227844486155035
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 42,
+      "best_epoch": 32,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.4107485058644937,
+        "RMSE_percent": 9.139318472987974,
+        "IIEE_million_km2": 1.0321827651515152,
+        "ACC_percent": 64.0809662075017,
+        "by_lead": {
+          "MAE_percent": [
+            1.9711005664673584,
+            2.449814092524122,
+            2.589590363796063,
+            2.6324890006704313
+          ],
+          "RMSE_percent": [
+            7.424238525861796,
+            9.237495263621161,
+            9.782678523475047,
+            9.897329593118696
+          ],
+          "IIEE_million_km2": [
+            0.8159280303030303,
+            1.0339962121212123,
+            1.1285037878787878,
+            1.1503030303030304
+          ],
+          "ACC_percent": [
+            77.63472932611525,
+            63.588870954032714,
+            58.448302725760115,
+            55.20212111554264
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 43,
+      "best_epoch": 44,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3774465419436708,
+        "RMSE_percent": 9.09497893648394,
+        "IIEE_million_km2": 1.0234895833333333,
+        "ACC_percent": 64.4186528741987,
+        "by_lead": {
+          "MAE_percent": [
+            1.9084715472825566,
+            2.3966148241093483,
+            2.5764594289776857,
+            2.6282403674050925
+          ],
+          "RMSE_percent": [
+            7.226868384709495,
+            9.09360079196258,
+            9.822626588700281,
+            9.973433325881738
+          ],
+          "IIEE_million_km2": [
+            0.7683522727272727,
+            1.0288257575757576,
+            1.1237689393939394,
+            1.1730113636363637
+          ],
+          "ACC_percent": [
+            78.46275024982212,
+            64.62987082717196,
+            58.17791146621221,
+            55.39518556708018
+          ]
+        }
+      }
+    },
+    {
+      "arm": "without_tendency",
+      "seed": 44,
+      "best_epoch": 34,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.399575493653032,
+        "RMSE_percent": 9.038227355124038,
+        "IIEE_million_km2": 1.0275378787878788,
+        "ACC_percent": 66.04669875847739,
+        "by_lead": {
+          "MAE_percent": [
+            1.9152840251203846,
+            2.4505704126312113,
+            2.5995180689510957,
+            2.6329294679094355
+          ],
+          "RMSE_percent": [
+            7.175331124019056,
+            9.148456920022648,
+            9.740015663853901,
+            9.834158276268669
+          ],
+          "IIEE_million_km2": [
+            0.786155303030303,
+            1.0405113636363637,
+            1.1278409090909092,
+            1.1556439393939395
+          ],
+          "ACC_percent": [
+            78.85408202471574,
+            65.52059271717053,
+            61.099981412100924,
+            58.518323262984055
+          ]
+        }
+      }
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 42,
+      "best_epoch": 31,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.396157831706201,
+        "RMSE_percent": 9.065067898691856,
+        "IIEE_million_km2": 1.0172774621212122,
+        "ACC_percent": 65.77843918567292,
+        "by_lead": {
+          "MAE_percent": [
+            1.9435322494792986,
+            2.4399097632603297,
+            2.599196549044795,
+            2.6019927650403796
+          ],
+          "RMSE_percent": [
+            7.29996587489028,
+            9.161469517820361,
+            9.74438292474379,
+            9.824805338886959
+          ],
+          "IIEE_million_km2": [
+            0.7916287878787879,
+            1.0375378787878788,
+            1.1114772727272726,
+            1.128465909090909
+          ],
+          "ACC_percent": [
+            78.31462798772074,
+            65.38944710398289,
+            60.325954232158686,
+            58.59740606610691
+          ]
+        }
+      }
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 43,
+      "best_epoch": 51,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.4042222989829938,
+        "RMSE_percent": 9.169789442803152,
+        "IIEE_million_km2": 1.0376420454545454,
+        "ACC_percent": 63.86850890324053,
+        "by_lead": {
+          "MAE_percent": [
+            1.9218995780033448,
+            2.4343834276290175,
+            2.6037738864532023,
+            2.656832303846412
+          ],
+          "RMSE_percent": [
+            7.315721876345631,
+            9.20026286731375,
+            9.834954808654624,
+            10.072199075345141
+          ],
+          "IIEE_million_km2": [
+            0.7790151515151515,
+            1.0458522727272728,
+            1.136344696969697,
+            1.1893560606060607
+          ],
+          "ACC_percent": [
+            77.75805774646093,
+            64.26388724275567,
+            57.76036189356287,
+            54.84596745414826
+          ]
+        }
+      }
+    },
+    {
+      "arm": "repaired_global",
+      "seed": 44,
+      "best_epoch": 34,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.363948128748633,
+        "RMSE_percent": 8.95115383818844,
+        "IIEE_million_km2": 1.0192755681818182,
+        "ACC_percent": 64.8474006148255,
+        "by_lead": {
+          "MAE_percent": [
+            1.9220819984923132,
+            2.3708288480220907,
+            2.5371211947655454,
+            2.625760473714581
+          ],
+          "RMSE_percent": [
+            7.224355981982107,
+            8.937016699378052,
+            9.592372923883888,
+            9.819236986112465
+          ],
+          "IIEE_million_km2": [
+            0.7957007575757575,
+            1.0049810606060607,
+            1.1055871212121213,
+            1.1708333333333334
+          ],
+          "ACC_percent": [
+            78.30621358649509,
+            65.3726153264634,
+            58.715957138908834,
+            55.61238436887229
+          ]
+        }
+      }
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 42,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.405177508820046,
+        "RMSE_percent": 9.14783226210914,
+        "IIEE_million_km2": 1.0314299242424243,
+        "ACC_percent": 64.00614177408218,
+        "by_lead": {
+          "MAE_percent": [
+            2.0235674212066836,
+            2.451675494687727,
+            2.5293571803736965,
+            2.6161099390120763
+          ],
+          "RMSE_percent": [
+            7.619563413198022,
+            9.282516578163367,
+            9.582734052684009,
+            9.933765037821559
+          ],
+          "IIEE_million_km2": [
+            0.8421780303030303,
+            1.0319886363636364,
+            1.0985795454545455,
+            1.152973484848485
+          ],
+          "ACC_percent": [
+            75.8481352143947,
+            62.67778971936638,
+            60.17526717657008,
+            56.85734856323267
+          ]
+        }
+      }
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 43,
+      "best_epoch": 54,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.36070667425236,
+        "RMSE_percent": 9.044208547296792,
+        "IIEE_million_km2": 0.9955539772727273,
+        "ACC_percent": 64.10842387794725,
+        "by_lead": {
+          "MAE_percent": [
+            1.9334462383075246,
+            2.3711536729874902,
+            2.4952814206000795,
+            2.6429453651143464
+          ],
+          "RMSE_percent": [
+            7.293418757142227,
+            9.047164453195592,
+            9.495534187701992,
+            10.098540571189886
+          ],
+          "IIEE_million_km2": [
+            0.7757954545454545,
+            0.9910606060606061,
+            1.0713068181818182,
+            1.1440530303030303
+          ],
+          "ACC_percent": [
+            77.6149644170573,
+            64.39105318494474,
+            59.8293226609297,
+            53.69978205458893
+          ]
+        }
+      }
+    },
+    {
+      "arm": "stale_12m",
+      "seed": 44,
+      "best_epoch": 31,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.430556770574003,
+        "RMSE_percent": 9.199297160161814,
+        "IIEE_million_km2": 1.0450047348484848,
+        "ACC_percent": 62.8041121223154,
+        "by_lead": {
+          "MAE_percent": [
+            1.9905690688354052,
+            2.4543520704945383,
+            2.600887754875331,
+            2.6764181880907367
+          ],
+          "RMSE_percent": [
+            7.428913526006409,
+            9.207696306743822,
+            9.843686909379414,
+            10.081650338106973
+          ],
+          "IIEE_million_km2": [
+            0.8078977272727274,
+            1.0467045454545454,
+            1.1432386363636364,
+            1.1821780303030303
+          ],
+          "ACC_percent": [
+            76.80961841308508,
+            63.16160500111625,
+            56.440690643725375,
+            53.732417535399954
+          ]
+        }
+      }
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 42,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.363419073330446,
+        "RMSE_percent": 9.00819169119827,
+        "IIEE_million_km2": 1.0070691287878788,
+        "ACC_percent": 65.46868464123712,
+        "by_lead": {
+          "MAE_percent": [
+            1.952473231422693,
+            2.3895219498993043,
+            2.5519207187662247,
+            2.559760393233562
+          ],
+          "RMSE_percent": [
+            7.374699768427122,
+            9.077736915211482,
+            9.672561706739305,
+            9.70773485600953
+          ],
+          "IIEE_million_km2": [
+            0.7992992424242426,
+            1.0148295454545455,
+            1.1024242424242425,
+            1.111723484848485
+          ],
+          "ACC_percent": [
+            77.843826597385,
+            64.60997772462899,
+            59.69523358620587,
+            58.997086537654695
+          ]
+        }
+      }
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 43,
+      "best_epoch": 57,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.40945861574555,
+        "RMSE_percent": 9.235231095587011,
+        "IIEE_million_km2": 1.0320975378787878,
+        "ACC_percent": 62.550083044855455,
+        "by_lead": {
+          "MAE_percent": [
+            1.9960787910407058,
+            2.4288629614482913,
+            2.587572655299808,
+            2.6253200551933937
+          ],
+          "RMSE_percent": [
+            7.543413086333513,
+            9.283736950859046,
+            9.890757563286353,
+            10.011994587297258
+          ],
+          "IIEE_million_km2": [
+            0.8181060606060606,
+            1.0341477272727273,
+            1.1247348484848485,
+            1.1514015151515151
+          ],
+          "ACC_percent": [
+            76.28907913972145,
+            62.76784238718904,
+            56.11714465141945,
+            53.612233217177476
+          ]
+        }
+      }
+    },
+    {
+      "arm": "numeric_control",
+      "seed": 44,
+      "best_epoch": 32,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3970447989434955,
+        "RMSE_percent": 9.07257438881427,
+        "IIEE_million_km2": 1.0310464015151515,
+        "ACC_percent": 63.29440091412983,
+        "by_lead": {
+          "MAE_percent": [
+            1.9796700204606004,
+            2.4723930642195,
+            2.5514425601809374,
+            2.5846735509129464
+          ],
+          "RMSE_percent": [
+            7.474215513605407,
+            9.283751032616127,
+            9.61509850561722,
+            9.733672180124579
+          ],
+          "IIEE_million_km2": [
+            0.8263825757575758,
+            1.0594507575757575,
+            1.1176704545454546,
+            1.1206818181818181
+          ],
+          "ACC_percent": [
+            76.51559603314281,
+            61.560727091358814,
+            57.45328041677411,
+            56.40665857549675
+          ]
+        }
+      }
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 42,
+      "best_epoch": 32,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.378087093978757,
+        "RMSE_percent": 8.994941470435547,
+        "IIEE_million_km2": 1.0139441287878788,
+        "ACC_percent": 64.54309782083847,
+        "by_lead": {
+          "MAE_percent": [
+            1.9549935772196794,
+            2.3913249063940776,
+            2.5284639469821206,
+            2.6375659453191496
+          ],
+          "RMSE_percent": [
+            7.303216359465904,
+            8.991124125964031,
+            9.522050887275375,
+            9.939273257372498
+          ],
+          "IIEE_million_km2": [
+            0.802784090909091,
+            1.0101515151515152,
+            1.1019886363636364,
+            1.1408522727272727
+          ],
+          "ACC_percent": [
+            77.9098210313508,
+            64.91753977161208,
+            59.702047943727166,
+            54.13313670071751
+          ]
+        }
+      }
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 43,
+      "best_epoch": 33,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3753754647628025,
+        "RMSE_percent": 8.944734799364053,
+        "IIEE_million_km2": 1.0103835227272726,
+        "ACC_percent": 65.46837728462869,
+        "by_lead": {
+          "MAE_percent": [
+            1.9012912153715602,
+            2.391972101695821,
+            2.5923898189287047,
+            2.6158487230551235
+          ],
+          "RMSE_percent": [
+            7.073016886705679,
+            8.971112702271492,
+            9.738204088992553,
+            9.730985183858065
+          ],
+          "IIEE_million_km2": [
+            0.7695833333333333,
+            1.0011174242424243,
+            1.1323674242424242,
+            1.138465909090909
+          ],
+          "ACC_percent": [
+            79.09358128285226,
+            64.85953269586626,
+            59.342497177694455,
+            58.282976032475474
+          ]
+        }
+      }
+    },
+    {
+      "arm": "uniform_routing",
+      "seed": 44,
+      "best_epoch": 41,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.424236854276051,
+        "RMSE_percent": 9.190930875306679,
+        "IIEE_million_km2": 1.0350094696969696,
+        "ACC_percent": 63.716757948911095,
+        "by_lead": {
+          "MAE_percent": [
+            1.9717827398373893,
+            2.443908812841601,
+            2.6247018108303974,
+            2.6565540535948164
+          ],
+          "RMSE_percent": [
+            7.445239084364254,
+            9.190959071701762,
+            9.896524582161955,
+            10.002316178380111
+          ],
+          "IIEE_million_km2": [
+            0.8056060606060607,
+            1.028693181818182,
+            1.1316856060606062,
+            1.1740530303030303
+          ],
+          "ACC_percent": [
+            77.01987607838551,
+            63.07002474517179,
+            57.72666180498204,
+            56.66823058563283
+          ]
+        }
+      }
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 42,
+      "best_epoch": 32,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.41202832070322,
+        "RMSE_percent": 9.115639741329701,
+        "IIEE_million_km2": 1.0340104166666668,
+        "ACC_percent": 63.81593078170835,
+        "by_lead": {
+          "MAE_percent": [
+            1.9660008668494247,
+            2.4381356968215067,
+            2.608246881996214,
+            2.6357298371457354
+          ],
+          "RMSE_percent": [
+            7.410857581313499,
+            9.197839820333312,
+            9.831908811775188,
+            9.807754750234848
+          ],
+          "IIEE_million_km2": [
+            0.7915909090909091,
+            1.0501704545454547,
+            1.1392613636363635,
+            1.1550189393939394
+          ],
+          "ACC_percent": [
+            77.5191596074827,
+            63.45515277348357,
+            56.517878136887475,
+            56.26515423447119
+          ]
+        }
+      }
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 43,
+      "best_epoch": 38,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.4219108932019897,
+        "RMSE_percent": 9.129557336444144,
+        "IIEE_million_km2": 1.0379071969696971,
+        "ACC_percent": 64.7813326478809,
+        "by_lead": {
+          "MAE_percent": [
+            1.9726903094522537,
+            2.446585735996493,
+            2.62406714671895,
+            2.6443003806402627
+          ],
+          "RMSE_percent": [
+            7.374057156891106,
+            9.126753789524926,
+            9.830956178836143,
+            9.953552911387133
+          ],
+          "IIEE_million_km2": [
+            0.8033901515151516,
+            1.0402272727272728,
+            1.13625,
+            1.1717613636363635
+          ],
+          "ACC_percent": [
+            78.19526763431637,
+            64.88461315496306,
+            58.75357134633858,
+            56.08538186204179
+          ]
+        }
+      }
+    },
+    {
+      "arm": "no_spatial_context",
+      "seed": 44,
+      "best_epoch": 60,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3928032527655203,
+        "RMSE_percent": 9.13737643182915,
+        "IIEE_million_km2": 1.036036931818182,
+        "ACC_percent": 64.63884990558202,
+        "by_lead": {
+          "MAE_percent": [
+            1.954616468372941,
+            2.4376252079208482,
+            2.5870284493748796,
+            2.5919428853934128
+          ],
+          "RMSE_percent": [
+            7.362415204226007,
+            9.238729186135537,
+            9.827626013158074,
+            9.89065642710913
+          ],
+          "IIEE_million_km2": [
+            0.8220643939393939,
+            1.0364204545454545,
+            1.1185795454545455,
+            1.1670833333333333
+          ],
+          "ACC_percent": [
+            77.42086551651624,
+            63.953941383007454,
+            59.132999801133124,
+            57.9072033059833
+          ]
+        }
+      }
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 42,
+      "best_epoch": 35,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.4027427698474177,
+        "RMSE_percent": 9.113947228714078,
+        "IIEE_million_km2": 1.0238541666666667,
+        "ACC_percent": 65.2259377056623,
+        "by_lead": {
+          "MAE_percent": [
+            1.9710751973503489,
+            2.4418279563808825,
+            2.573881891811914,
+            2.6241860338465264
+          ],
+          "RMSE_percent": [
+            7.421188633636404,
+            9.234916479108174,
+            9.765433556677934,
+            9.825208429805997
+          ],
+          "IIEE_million_km2": [
+            0.8047916666666667,
+            1.0209848484848485,
+            1.1241477272727274,
+            1.1454924242424243
+          ],
+          "ACC_percent": [
+            77.23376331296363,
+            64.32341076913849,
+            60.3006085167271,
+            58.96623048123721
+          ]
+        }
+      }
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 43,
+      "best_epoch": 45,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.436689911027692,
+        "RMSE_percent": 9.22652520114324,
+        "IIEE_million_km2": 1.042746212121212,
+        "ACC_percent": 64.46296682114372,
+        "by_lead": {
+          "MAE_percent": [
+            2.0131599419845134,
+            2.4671161623122355,
+            2.6077839659351274,
+            2.6586995738788914
+          ],
+          "RMSE_percent": [
+            7.5302845965763145,
+            9.287214036302123,
+            9.878982432614627,
+            9.998162060293641
+          ],
+          "IIEE_million_km2": [
+            0.8295265151515152,
+            1.0453219696969698,
+            1.136155303030303,
+            1.1599810606060605
+          ],
+          "ACC_percent": [
+            77.04202968610836,
+            63.952907259712774,
+            58.97682569252096,
+            57.3207055202889
+          ]
+        }
+      }
+    },
+    {
+      "arm": "local_context_only",
+      "seed": 44,
+      "best_epoch": 51,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3586895942087063,
+        "RMSE_percent": 8.982596314403027,
+        "IIEE_million_km2": 1.015464015151515,
+        "ACC_percent": 65.8846924625434,
+        "by_lead": {
+          "MAE_percent": [
+            1.9189336050800068,
+            2.3530413875092844,
+            2.5444883815345416,
+            2.6182950027109917
+          ],
+          "RMSE_percent": [
+            7.2545690958921885,
+            8.869776275922046,
+            9.679383143177638,
+            9.887162596300943
+          ],
+          "IIEE_million_km2": [
+            0.8024621212121212,
+            1.0127083333333333,
+            1.112973484848485,
+            1.1337121212121213
+          ],
+          "ACC_percent": [
+            78.68484044848555,
+            66.87007707965613,
+            59.665815728870086,
+            57.392010267374324
+          ]
+        }
+      }
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 42,
+      "best_epoch": 36,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3886255493878363,
+        "RMSE_percent": 9.04800112099834,
+        "IIEE_million_km2": 1.0140293560606062,
+        "ACC_percent": 64.9477129915464,
+        "by_lead": {
+          "MAE_percent": [
+            1.976417020323281,
+            2.4073260749068432,
+            2.545675027240196,
+            2.6250840750810243
+          ],
+          "RMSE_percent": [
+            7.422148033801519,
+            9.120136570797998,
+            9.60420070776767,
+            9.846799144980716
+          ],
+          "IIEE_million_km2": [
+            0.7948106060606062,
+            1.0244318181818182,
+            1.1048295454545456,
+            1.1320454545454546
+          ],
+          "ACC_percent": [
+            77.09798287277773,
+            64.04865010080522,
+            60.09420596578947,
+            58.256112366826905
+          ]
+        }
+      }
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 43,
+      "best_epoch": 59,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.3255272245491776,
+        "RMSE_percent": 8.908527031083159,
+        "IIEE_million_km2": 0.9903598484848485,
+        "ACC_percent": 65.4724874800008,
+        "by_lead": {
+          "MAE_percent": [
+            1.889294126548006,
+            2.3626984395006185,
+            2.495228031749111,
+            2.554888300398976
+          ],
+          "RMSE_percent": [
+            7.210106967525633,
+            8.979926478866282,
+            9.466180573466007,
+            9.757772222986485
+          ],
+          "IIEE_million_km2": [
+            0.77875,
+            0.9941666666666668,
+            1.0893371212121212,
+            1.0991856060606062
+          ],
+          "ACC_percent": [
+            78.56718926714977,
+            65.19934386656271,
+            60.2195562578197,
+            56.62165879753659
+          ]
+        }
+      }
+    },
+    {
+      "arm": "global_context_only",
+      "seed": 44,
+      "best_epoch": 46,
+      "validation": {
+        "samples": 33,
+        "ocean_pixels": 72485,
+        "MAE_percent": 2.36191724629907,
+        "RMSE_percent": 9.013703993656039,
+        "IIEE_million_km2": 1.004436553030303,
+        "ACC_percent": 65.0258179701203,
+        "by_lead": {
+          "MAE_percent": [
+            1.9231395199013974,
+            2.4050725905253665,
+            2.5423523984008094,
+            2.577104476368707
+          ],
+          "RMSE_percent": [
+            7.235073897178077,
+            9.17845529593223,
+            9.624144258431397,
+            9.786365521318489
+          ],
+          "IIEE_million_km2": [
+            0.7875946969696971,
+            1.0259090909090909,
+            1.1033522727272727,
+            1.1008901515151517
+          ],
+          "ACC_percent": [
+            78.30924455034723,
+            64.0415906727617,
+            59.71299890212111,
+            57.20619601314992
+          ]
+        }
+      }
+    }
+  ],
+  "protocol_sha256": "762fdaf45d454e2a77336a30d53a92d25c32c376c0dbd19eb8c2b6753a43ce19",
+  "test_used_to_replace_primary": false
+}
